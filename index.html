@@ -3656,23 +3656,25 @@
     }
     .swatch-jellykit {
       background: #111210;
-      border-color: #383935;
+      border-color: #9B9990;
       flex-direction: column;
       gap: 4px;
+      box-shadow: 2px 2px 0 #74726A;
     }
     .swatch-jellykit .swatch-jk-top {
       width: 22px;
       height: 6px;
       background: #EAE9E2;
       border-radius: 2px;
+      box-shadow: 1px 1px 0 #74726A;
     }
     .swatch-jellykit .swatch-jk-cta {
       width: 24px;
       height: 10px;
       background: #E5C85B;
-      border: 1px solid #111210;
+      border: 1px solid #EAE9E2;
       border-radius: 3px;
-      box-shadow: 2px 2px 0 #000000;
+      box-shadow: 2px 2px 0 #78766E;
     }
     .theme-card-info {
       flex: 1;
@@ -4605,11 +4607,12 @@
        JELLYKIT STUDIO (OBSIDIAN & BUTTER YELLOW) DESIGN SYSTEM
        Aesthetic inspired by jellykit.site:
        - Deep matte obsidian canvas (#111210) & charcoal surfaces (#181917)
-       - Warm butter-yellow / mustard primary CTA & highlight blocks (#E5C85B)
+       - High-contrast bone/stone hairline borders (#9B9990) & solid offset stone shadows (#74726A)
+       - Warm butter-yellow / mustard primary CTA & highlight blocks (#E5C85B w/ cream outline)
        - Crisp bone-cream active tabs & filter pills (#EAE9E2 w/ ink text)
-       - Mint utility readiness tags (#78DF9E)
-       - Technical monospace uppercase labels & keycap badges
-       - Sharp 4px-6px neo-brutalist borders & crisp offset black shadows
+       - Mint diagonal-striped ready action cards (#78DF9E tint) & amber cooling stripes
+       - Colored rounded-square numbered mono tags (01..05) & condensed uppercase headings
+       - Framed rectangular mono micro-badges ([TAG] style) & sharp 4px-6px corners
        ============================================================== */
     html.theme-jellykit,
     body.theme-jellykit {
@@ -4621,16 +4624,16 @@
       --primary-light: #F0D56E;
       --secondary: #EAE9E2;
       --success: #78DF9E;
-      --warning: #E5C85B;
+      --warning: #EAA854;
       --danger: #F87171;
       --text-primary: #F2F1EC;
-      --text-secondary: #959690;
-      --border: #2C2D2A;
-      --border-solid: #363733;
+      --text-secondary: #9C9B94;
+      --border: #3E3F3A;
+      --border-solid: #8E8C84;
       --radius: 6px;
       --radius-sm: 4px;
-      --radius-xs: 3px;
-      --shadow: 3px 3px 0px #000000;
+      --radius-xs: 2px;
+      --shadow: 3px 3px 0px #74726A;
       --transition: 0.14s ease;
       background-color: #111210;
       background-image: none;
@@ -4639,24 +4642,25 @@
 
     /* Scrollbars in JellyKit */
     body.theme-jellykit ::-webkit-scrollbar-track { background: #141513; }
-    body.theme-jellykit ::-webkit-scrollbar-thumb { background: #343531; border-radius: 3px; }
-    body.theme-jellykit ::-webkit-scrollbar-thumb:hover { background: #4A4B45; }
+    body.theme-jellykit ::-webkit-scrollbar-thumb { background: #3E3F3A; border-radius: 3px; }
+    body.theme-jellykit ::-webkit-scrollbar-thumb:hover { background: #6E6D66; }
 
     /* Crisp Utility Navbar */
     body.theme-jellykit .navbar {
       background: #111210 !important;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      border-bottom: 1px solid #2C2D2A !important;
+      border-bottom: 1px solid #353631 !important;
       box-shadow: none !important;
     }
     body.theme-jellykit .nav-brand {
       color: #F2F1EC !important;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
     body.theme-jellykit .nav-tab {
-      color: #959690;
+      color: #9C9B94;
       border-radius: 5px;
       font-weight: 600;
       padding: 6px 13px;
@@ -4664,47 +4668,50 @@
     }
     body.theme-jellykit .nav-tab:hover {
       color: #F2F1EC;
-      background: #1B1C19;
-      border-color: #2E2F2B;
+      background: #1C1D1A;
+      border-color: #6E6D66;
     }
     body.theme-jellykit .nav-tab.active {
       color: #111210 !important;
       background: #EAE9E2 !important;
-      border: 1px solid #EAE9E2 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
-      font-weight: 700 !important;
+      border: 1.5px solid #EAE9E2 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
+      font-weight: 800 !important;
     }
     body.theme-jellykit .nav-search-btn {
       background: #141513 !important;
-      border: 1px solid #363733 !important;
+      border: 1px solid #8E8C84 !important;
       border-radius: 5px !important;
-      color: #959690 !important;
-      box-shadow: none !important;
+      color: #B6B5AD !important;
+      box-shadow: 2px 2px 0px #63625B !important;
     }
     body.theme-jellykit .nav-search-btn:hover {
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
       color: #F2F1EC !important;
+      box-shadow: 3px 3px 0px #8E8C84 !important;
     }
     body.theme-jellykit .nav-search-kbd {
-      background: #1E1F1C !important;
-      border: 1px solid #4A4B46 !important;
-      color: #F2F1EC !important;
+      background: #1B1C19 !important;
+      border: 1px solid #78766E !important;
+      color: #EAE9E2 !important;
       border-radius: 3px !important;
       font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
     }
     body.theme-jellykit .btn-icon,
     body.theme-jellykit .nav-theme-btn {
       background: #181917 !important;
-      border: 1px solid #353632 !important;
+      border: 1px solid #8E8C84 !important;
       border-radius: 5px !important;
       color: #EAE9E2 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 2px 2px 0px #6E6C64 !important;
     }
     body.theme-jellykit .btn-icon:hover,
     body.theme-jellykit .nav-theme-btn:hover {
       border-color: #E5C85B !important;
       color: #E5C85B !important;
       background: #20211E !important;
+      box-shadow: 3px 3px 0px #8E8C84 !important;
+      transform: translate(-1px, -1px) !important;
     }
 
     /* Mobile Bottom Navigation Bar */
@@ -4712,8 +4719,8 @@
       background: #111210 !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      border-top: 1px solid #2C2D2A !important;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6) !important;
+      border-top: 1px solid #3A3B36 !important;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.7) !important;
     }
     body.theme-jellykit .mobile-bottom-nav .nav-tab {
       color: #82837D !important;
@@ -4732,23 +4739,80 @@
       filter: none !important;
     }
 
-    /* Typography, Technical Labels & Marker Highlights */
-    body.theme-jellykit .page-title,
+    /* Typography, Heavy Condensed Uppercase Headers & Numbered Mono Chips */
+    body.theme-jellykit .page-title {
+      font-weight: 900 !important;
+      text-transform: uppercase !important;
+      letter-spacing: -0.035em !important;
+      font-size: 28px !important;
+      line-height: 1.05 !important;
+      color: #F2F1EC !important;
+    }
     body.theme-jellykit .scheduler-title,
     body.theme-jellykit .card-widget-title,
     body.theme-jellykit .cooldown-title,
     body.theme-jellykit .smart-finder-title,
+    body.theme-jellykit .unclaimed-title,
     body.theme-jellykit .modal-title,
     body.theme-jellykit .settings-title {
       font-weight: 800 !important;
       letter-spacing: -0.025em !important;
       color: #F2F1EC !important;
     }
+    body.theme-jellykit .cycle-expiry-title::before,
+    body.theme-jellykit .smart-finder-title::before,
+    body.theme-jellykit .scheduler-title::before,
+    body.theme-jellykit .cooldown-title::before,
+    body.theme-jellykit .unclaimed-title::before {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: #111210;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    body.theme-jellykit .cycle-expiry-title::before { content: "01"; background: #E5C85B; }
+    body.theme-jellykit .smart-finder-title::before { content: "02"; background: #78DF9E; }
+    body.theme-jellykit .scheduler-title::before { content: "03"; background: #EAA854; }
+    body.theme-jellykit .cooldown-title::before { content: "04"; background: #60A5FA; }
+    body.theme-jellykit .unclaimed-title::before { content: "05"; background: #F472B6; }
+
+    /* Stat Card Category Number Chips */
+    body.theme-jellykit .stat-card .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.theme-jellykit .stat-card .stat-label::before {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      font-size: 9px;
+      font-weight: 800;
+      color: #111210;
+      padding: 1px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+    body.theme-jellykit .stats-bar .stat-card:nth-child(1) .stat-label::before { content: "01"; background: #E5C85B; }
+    body.theme-jellykit .stats-bar .stat-card:nth-child(2) .stat-label::before { content: "02"; background: #78DF9E; }
+    body.theme-jellykit .stats-bar .stat-card:nth-child(3) .stat-label::before { content: "03"; background: #EAA854; }
+    body.theme-jellykit .stats-bar .stat-card:nth-child(4) .stat-label::before { content: "04"; background: #EAE9E2; }
+    body.theme-jellykit .stats-bar .stat-card:nth-child(5) .stat-label::before { content: "05"; background: #F87171; }
+
     body.theme-jellykit .page-subtitle,
     body.theme-jellykit .scheduler-subtitle,
     body.theme-jellykit .cooldown-subtitle,
     body.theme-jellykit .card-widget-sub {
-      color: #959690 !important;
+      color: #9C9B94 !important;
     }
     body.theme-jellykit .stat-label,
     body.theme-jellykit .sched-metric-label,
@@ -4762,7 +4826,7 @@
       text-transform: uppercase !important;
       letter-spacing: 0.08em !important;
       font-size: 10.5px !important;
-      color: #959690 !important;
+      color: #9C9B94 !important;
     }
     body.theme-jellykit .marker-highlight {
       background: #E5C85B !important;
@@ -4772,7 +4836,7 @@
       font-weight: 800 !important;
     }
 
-    /* Buttons: Butter Yellow CTA (#E5C85B) & Matte Charcoal Secondary */
+    /* Buttons: Butter Yellow CTA (#E5C85B w/ Cream Outline + Stone Shadow) & Stone-Shadow Secondary */
     body.theme-jellykit .btn-primary,
     body.theme-jellykit #btn-dashboard-sms-log,
     body.theme-jellykit #btn-dash-open-matrix,
@@ -4781,10 +4845,10 @@
     body.theme-jellykit .sched-btn-claim.direct {
       background: #E5C85B !important;
       color: #111210 !important;
-      border: 1.5px solid #111210 !important;
+      border: 1.5px solid #EAE9E2 !important;
       border-radius: 5px !important;
-      font-weight: 700 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      font-weight: 800 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
     }
     body.theme-jellykit .btn-primary:hover,
     body.theme-jellykit #btn-dashboard-sms-log:hover,
@@ -4794,8 +4858,8 @@
     body.theme-jellykit .sched-btn-claim.direct:hover {
       background: #F0D56E !important;
       color: #111210 !important;
-      border-color: #111210 !important;
-      box-shadow: 3px 3px 0px #000000 !important;
+      border-color: #FFFFFF !important;
+      box-shadow: 3px 3px 0px #9B9990 !important;
       transform: translate(-1px, -1px) !important;
       filter: none !important;
     }
@@ -4803,25 +4867,28 @@
     body.theme-jellykit .sched-btn-copy {
       background: #181917 !important;
       color: #F2F1EC !important;
-      border: 1px solid #3B3C38 !important;
+      border: 1px solid #8E8C84 !important;
       border-radius: 5px !important;
       font-weight: 600 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 2px 2px 0px #6E6C64 !important;
     }
     body.theme-jellykit .btn-secondary:hover,
     body.theme-jellykit .sched-btn-copy:hover {
       background: #232421 !important;
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
       color: #F2F1EC !important;
+      box-shadow: 3px 3px 0px #8E8C84 !important;
+      transform: translate(-1px, -1px) !important;
     }
     body.theme-jellykit .btn-danger {
-      background: rgba(248, 113, 113, 0.12) !important;
+      background: rgba(248, 113, 113, 0.14) !important;
       color: #F87171 !important;
-      border: 1px solid rgba(248, 113, 113, 0.4) !important;
+      border: 1px solid rgba(248, 113, 113, 0.6) !important;
       border-radius: 5px !important;
+      box-shadow: 2px 2px 0px rgba(248, 113, 113, 0.3) !important;
     }
     body.theme-jellykit .btn-danger:hover {
-      background: rgba(248, 113, 113, 0.22) !important;
+      background: rgba(248, 113, 113, 0.24) !important;
     }
     body.theme-jellykit #btn-history-copy-tsv,
     body.theme-jellykit #btn-history-export-csv,
@@ -4833,64 +4900,80 @@
     body.theme-jellykit #btn-vercel-sync-now {
       background: #181917 !important;
       color: #EAE9E2 !important;
-      border: 1px solid #3B3C38 !important;
+      border: 1px solid #8E8C84 !important;
       border-radius: 5px !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 2px 2px 0px #6E6C64 !important;
     }
     body.theme-jellykit #btn-history-sms-log,
     body.theme-jellykit #btn-bulk-used {
-      border-color: rgba(229, 200, 91, 0.45) !important;
+      border-color: #E5C85B !important;
       color: #E5C85B !important;
+      box-shadow: 2px 2px 0px rgba(229, 200, 91, 0.45) !important;
     }
     body.theme-jellykit #btn-history-copy-tsv,
     body.theme-jellykit #btn-history-export-csv,
     body.theme-jellykit #btn-bulk-whatsapp {
-      border-color: rgba(120, 223, 158, 0.45) !important;
+      border-color: #78DF9E !important;
       color: #78DF9E !important;
+      box-shadow: 2px 2px 0px rgba(120, 223, 158, 0.4) !important;
     }
     body.theme-jellykit #btn-dash-view-expiring-vouchers,
     body.theme-jellykit #btn-filter-expiring-now {
-      background: #E5C85B !important;
-      color: #111210 !important;
+      background: #111210 !important;
+      color: #E5C85B !important;
       border: 1.5px solid #111210 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 2px 2px 0px rgba(17, 18, 16, 0.45) !important;
+      font-weight: 800 !important;
     }
 
-    /* Matte Obsidian Cards & Brutalist Structural Borders */
-    body.theme-jellykit .stat-card,
-    body.theme-jellykit .card-widget,
+    /* Matte Obsidian Cards w/ Crisp Stone Borders & Solid Offset Stone Shadows */
     body.theme-jellykit .claim-scheduler-section,
     body.theme-jellykit .cycle-expiry-section,
     body.theme-jellykit .smart-finder-section,
     body.theme-jellykit .accounts-cooldown-section,
     body.theme-jellykit .unclaimed-benefits-section,
-    body.theme-jellykit .dashboard-bank-filter-section,
+    body.theme-jellykit .dashboard-bank-filter-section {
+      background: #151614 !important;
+      border: 1px solid #4A4B45 !important;
+      box-shadow: 3px 3px 0px #2B2C27 !important;
+      border-radius: 6px !important;
+    }
+    body.theme-jellykit .stat-card,
+    body.theme-jellykit .card-widget,
     body.theme-jellykit .insight-kpi-card,
     body.theme-jellykit .card,
     body.theme-jellykit .matrix-table-card,
     body.theme-jellykit .table-wrap,
     body.theme-jellykit .modal,
-    body.theme-jellykit .settings-panel,
     body.theme-jellykit .confirm-box {
       background: #181917 !important;
-      border: 1px solid #2F302C !important;
-      box-shadow: 3px 3px 0px #000000 !important;
+      border: 1.5px solid #9B9990 !important;
+      box-shadow: 3px 3px 0px #74726A !important;
       border-radius: 6px !important;
     }
-    body.theme-jellykit .stat-card:hover {
-      border-color: #E5C85B !important;
+    body.theme-jellykit .settings-panel {
+      background: #141513 !important;
+      border-left: 1.5px solid #8E8C84 !important;
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.72) !important;
+    }
+    body.theme-jellykit .stat-card:hover,
+    body.theme-jellykit .card-widget:hover {
+      border-color: #EAE9E2 !important;
+      box-shadow: 4px 4px 0px #A5A39A !important;
+      transform: translate(-1px, -1px) !important;
     }
     body.theme-jellykit .stat-value {
       font-variant-numeric: tabular-nums;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: -0.02em;
     }
     body.theme-jellykit .stat-value.primary { color: #E5C85B !important; }
     body.theme-jellykit .stat-value.success { color: #78DF9E !important; }
-    body.theme-jellykit .stat-value.warning { color: #F0D56E !important; }
+    body.theme-jellykit .stat-value.warning { color: #EAA854 !important; }
     body.theme-jellykit .stat-value.danger { color: #F87171 !important; }
     body.theme-jellykit .stat-value.secondary { color: #EAE9E2 !important; }
 
-    /* Highlighted Alert & Expiry Banner (JellyKit Mustard Accent Box) */
+    /* Highlighted Alert & Expiry Banner (JellyKit Striped Mustard Banner) */
     body.theme-jellykit #dash-voucher-expiry-banner,
     body.theme-jellykit #voucher-expiring-soon-banner {
       background: repeating-linear-gradient(
@@ -4900,8 +4983,8 @@
         #DEC050 12px,
         #DEC050 24px
       ) !important;
-      border: 1.5px solid #111210 !important;
-      box-shadow: 4px 4px 0px #000000 !important;
+      border: 1.5px solid #EAE9E2 !important;
+      box-shadow: 3px 3px 0px #8B8980 !important;
       border-radius: 6px !important;
       color: #111210 !important;
     }
@@ -4909,12 +4992,18 @@
     body.theme-jellykit #voucher-expiring-soon-banner * {
       color: #111210 !important;
     }
+    body.theme-jellykit #dash-voucher-expiry-banner #btn-dash-view-expiring-vouchers,
+    body.theme-jellykit #voucher-expiring-soon-banner #btn-filter-expiring-now {
+      background: #111210 !important;
+      color: #E5C85B !important;
+      border-color: #111210 !important;
+    }
     body.theme-jellykit #voucher-pending-codes-banner {
       background: #181917 !important;
       border: 1.5px dashed #E5C85B !important;
       border-radius: 6px !important;
       color: #F2F1EC !important;
-      box-shadow: 3px 3px 0px #000000 !important;
+      box-shadow: 3px 3px 0px #74726A !important;
     }
     body.theme-jellykit #btn-view-pending-history {
       background: #20211E !important;
@@ -4924,7 +5013,7 @@
 
     /* Card Widget Internals */
     body.theme-jellykit .card-widget-header {
-      border-bottom: 1px solid #2C2D2A !important;
+      border-bottom: 1px solid #353631 !important;
     }
     body.theme-jellykit .card-number {
       color: #E5C85B !important;
@@ -4933,44 +5022,49 @@
     }
     body.theme-jellykit .card-account-pill {
       background: #141513 !important;
-      border: 1px solid #2F302C !important;
-      color: #959690 !important;
-      border-radius: 4px !important;
+      border: 1px solid #6E6D66 !important;
+      color: #B6B5AD !important;
+      border-radius: 3px !important;
     }
     body.theme-jellykit .card-account-pill:hover {
       background: #20211E !important;
       color: #F2F1EC !important;
-      border-color: #4A4B45 !important;
+      border-color: #EAE9E2 !important;
     }
     body.theme-jellykit .card-account-pill.active {
       background: #EAE9E2 !important;
       border-color: #EAE9E2 !important;
       color: #111210 !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
     }
     body.theme-jellykit .benefit-row {
-      border-bottom: 1px solid #252623 !important;
+      border-bottom: 1px solid #2A2B27 !important;
     }
     body.theme-jellykit .benefit-name {
       color: #F2F1EC !important;
     }
 
-    /* Badges & Status Pills (Mint Green, Butter Yellow, Bone Cream) */
+    /* Framed Hairline Micro-Badges & Mint/Amber Status Tags ([TAG] Style) */
     body.theme-jellykit .badge {
-      border-radius: 4px !important;
+      border-radius: 2px !important;
       font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
       font-weight: 700 !important;
+      letter-spacing: 0.04em !important;
     }
-    body.theme-jellykit .badge-primary {
-      background: rgba(234, 233, 226, 0.1) !important;
+    body.theme-jellykit .badge-primary,
+    body.theme-jellykit .badge-gray {
+      background: transparent !important;
       color: #EAE9E2 !important;
-      border: 1px solid #454640 !important;
+      border: 1px solid #8E8C84 !important;
+      text-transform: uppercase !important;
+      font-size: 10px !important;
     }
     body.theme-jellykit .badge-secondary,
     body.theme-jellykit .badge-used {
       background: rgba(234, 233, 226, 0.14) !important;
       color: #F2F1EC !important;
-      border: 1px solid rgba(234, 233, 226, 0.3) !important;
+      border: 1px solid #8E8C84 !important;
     }
     body.theme-jellykit .badge-success,
     body.theme-jellykit .badge-sold,
@@ -4978,10 +5072,10 @@
     body.theme-jellykit #accounts-ready-count,
     body.theme-jellykit #unclaimed-total-badge,
     body.theme-jellykit #scheduler-health-badge {
-      background: rgba(120, 223, 158, 0.15) !important;
+      background: rgba(120, 223, 158, 0.16) !important;
       color: #78DF9E !important;
-      border: 1px solid rgba(120, 223, 158, 0.45) !important;
-      border-radius: 4px !important;
+      border: 1px solid #78DF9E !important;
+      border-radius: 3px !important;
     }
     body.theme-jellykit .badge-warning,
     body.theme-jellykit .badge-pending,
@@ -4992,18 +5086,13 @@
     body.theme-jellykit #accounts-cooling-count {
       background: rgba(229, 200, 91, 0.15) !important;
       color: #E5C85B !important;
-      border: 1px solid rgba(229, 200, 91, 0.45) !important;
-      border-radius: 4px !important;
+      border: 1px solid #E5C85B !important;
+      border-radius: 3px !important;
     }
     body.theme-jellykit .badge-danger {
       background: rgba(248, 113, 113, 0.14) !important;
       color: #F87171 !important;
-      border: 1px solid rgba(248, 113, 113, 0.4) !important;
-    }
-    body.theme-jellykit .badge-gray {
-      background: #20211E !important;
-      color: #959690 !important;
-      border: 1px solid #353632 !important;
+      border: 1px solid rgba(248, 113, 113, 0.65) !important;
     }
 
     /* Form Controls & Inputs */
@@ -5011,7 +5100,7 @@
     body.theme-jellykit .filter-select,
     body.theme-jellykit .sched-select {
       background: #111210 !important;
-      border: 1px solid #363733 !important;
+      border: 1px solid #6E6D66 !important;
       border-radius: 4px !important;
       color: #F2F1EC !important;
     }
@@ -5019,10 +5108,10 @@
     body.theme-jellykit .filter-select:focus,
     body.theme-jellykit .sched-select:focus {
       border-color: #E5C85B !important;
-      box-shadow: 0 0 0 2px rgba(229, 200, 91, 0.2) !important;
+      box-shadow: 0 0 0 2px rgba(229, 200, 91, 0.25) !important;
     }
     body.theme-jellykit .form-label {
-      color: #959690 !important;
+      color: #9C9B94 !important;
     }
 
     /* Cycle Expiry Section */
@@ -5033,10 +5122,11 @@
     body.theme-jellykit .cycle-risk-value {
       color: #E5C85B !important;
       font-variant-numeric: tabular-nums;
+      font-weight: 900 !important;
     }
     body.theme-jellykit .cycle-progress-bar {
       background: #111210 !important;
-      border: 1px solid #2C2D2A !important;
+      border: 1px solid #57564F !important;
       border-radius: 3px !important;
     }
     body.theme-jellykit .cycle-progress-fill {
@@ -5044,78 +5134,99 @@
       border-radius: 2px !important;
     }
     body.theme-jellykit .cycle-breakdown-bar {
-      border-top: 1px solid #2C2D2A !important;
+      border-top: 1px solid #353631 !important;
     }
     body.theme-jellykit .cycle-cat-pill,
     body.theme-jellykit .cycle-pending-toggle {
-      background: #141513 !important;
-      border: 1px solid #353632 !important;
+      background: #181917 !important;
+      border: 1px solid #78766E !important;
       color: #F2F1EC !important;
       border-radius: 4px !important;
+      box-shadow: 2px 2px 0px #5B5A53 !important;
     }
     body.theme-jellykit .cycle-cat-pill:hover,
     body.theme-jellykit .cycle-pending-toggle:hover {
-      border-color: #E5C85B !important;
-      background: #20211E !important;
+      border-color: #EAE9E2 !important;
+      background: #222320 !important;
     }
     body.theme-jellykit .cycle-cat-val {
       color: #E5C85B !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
     }
     body.theme-jellykit .cycle-pending-toggle.active {
       background: #EAE9E2 !important;
       color: #111210 !important;
       border-color: #EAE9E2 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
     }
 
-    /* Smart Finder */
+    /* Smart Finder & Diagonal Mint Striped Ready Cards (JellyKit Signature) */
     body.theme-jellykit .smart-perk-btn {
-      background: #141513 !important;
-      border: 1px solid #333430 !important;
-      color: #959690 !important;
+      background: #181917 !important;
+      border: 1px solid #78766E !important;
+      color: #B6B5AD !important;
       border-radius: 4px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
     body.theme-jellykit .smart-perk-btn:hover {
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
       color: #F2F1EC !important;
-      background: #20211E !important;
+      background: #222320 !important;
     }
     body.theme-jellykit .smart-perk-btn.active {
       background: #E5C85B !important;
-      border-color: #111210 !important;
+      border-color: #EAE9E2 !important;
       color: #111210 !important;
-      font-weight: 700 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      font-weight: 800 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
     }
     body.theme-jellykit .smart-perk-count {
-      background: #20211E !important;
-      color: #959690 !important;
-      border: 1px solid #363733 !important;
-      border-radius: 3px !important;
+      background: #222320 !important;
+      color: #B6B5AD !important;
+      border: 1px solid #57564F !important;
+      border-radius: 2px !important;
     }
     body.theme-jellykit .smart-perk-btn.active .smart-perk-count {
-      background: rgba(17, 18, 16, 0.16) !important;
-      color: #111210 !important;
-      border-color: rgba(17, 18, 16, 0.25) !important;
+      background: #111210 !important;
+      color: #E5C85B !important;
+      border-color: #111210 !important;
     }
     body.theme-jellykit .smart-card-item {
-      background: #141513 !important;
-      border: 1px solid #2F302C !important;
+      background: #181917 !important;
+      border: 1.5px solid #9B9990 !important;
       border-radius: 5px !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 3px 3px 0px #74726A !important;
     }
     body.theme-jellykit .smart-card-item.ready {
-      border-color: rgba(120, 223, 158, 0.45) !important;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1D2B21,
+        #1D2B21 10px,
+        #17231A 10px,
+        #17231A 20px
+      ) !important;
+      border-color: #88D8A6 !important;
+      box-shadow: 3px 3px 0px #5B8C6D !important;
     }
     body.theme-jellykit .smart-card-item.cooling {
-      border-color: rgba(229, 200, 91, 0.35) !important;
+      background: repeating-linear-gradient(
+        -45deg,
+        #262216,
+        #262216 10px,
+        #1D1A12 10px,
+        #1D1A12 20px
+      ) !important;
+      border-color: #C4AB51 !important;
+      box-shadow: 3px 3px 0px #786A36 !important;
     }
     body.theme-jellykit .smart-card-item:hover {
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
+      box-shadow: 4px 4px 0px #A5A39A !important;
+      transform: translate(-1px, -1px) !important;
     }
     body.theme-jellykit .smart-remaining-badge {
       color: #78DF9E !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
     }
 
     /* Claim Scheduler Section */
@@ -5123,94 +5234,149 @@
       background: #E5C85B !important;
     }
     body.theme-jellykit .scheduler-metrics-row {
-      background: #141513 !important;
-      border: 1px solid #2F302C !important;
+      background: #181917 !important;
+      border: 1.5px solid #8E8C84 !important;
       border-radius: 5px !important;
+      box-shadow: 3px 3px 0px #6E6C64 !important;
     }
     body.theme-jellykit .sched-metric:not(:last-child) {
-      border-right: 1px solid #2C2D2A !important;
+      border-right: 1px solid #3D3E38 !important;
     }
     body.theme-jellykit .sched-metric-num.primary { color: #E5C85B !important; }
-    body.theme-jellykit .sched-metric-num.warning { color: #F0D56E !important; }
+    body.theme-jellykit .sched-metric-num.warning { color: #EAA854 !important; }
     body.theme-jellykit .sched-metric-num.secondary { color: #EAE9E2 !important; }
     body.theme-jellykit .sched-metric-num.success { color: #78DF9E !important; }
     body.theme-jellykit .scheduler-nav-bar {
-      border-bottom: 1px solid #2C2D2A !important;
+      border-bottom: 1px solid #353631 !important;
     }
     body.theme-jellykit .sched-tab-btn {
-      background: #141513 !important;
-      border: 1px solid #333430 !important;
-      color: #959690 !important;
+      background: #181917 !important;
+      border: 1px solid #78766E !important;
+      color: #B6B5AD !important;
       border-radius: 4px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
     body.theme-jellykit .sched-tab-btn:hover {
-      background: #20211E !important;
+      background: #222320 !important;
       color: #F2F1EC !important;
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
     }
     body.theme-jellykit .sched-tab-btn.active {
       background: #EAE9E2 !important;
       color: #111210 !important;
       border-color: #EAE9E2 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      font-weight: 800 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
     }
     body.theme-jellykit .sched-card-item {
-      background: #141513 !important;
-      border: 1px solid #2F302C !important;
+      background: #181917 !important;
+      border: 1.5px solid #9B9990 !important;
       border-radius: 5px !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 3px 3px 0px #74726A !important;
     }
     body.theme-jellykit .sched-card-item.ready {
-      border-color: rgba(120, 223, 158, 0.45) !important;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1D2B21,
+        #1D2B21 10px,
+        #17231A 10px,
+        #17231A 20px
+      ) !important;
+      border-color: #88D8A6 !important;
+      box-shadow: 3px 3px 0px #5B8C6D !important;
     }
     body.theme-jellykit .sched-card-item.cooling {
-      border-color: rgba(229, 200, 91, 0.4) !important;
+      background: repeating-linear-gradient(
+        -45deg,
+        #262216,
+        #262216 10px,
+        #1D1A12 10px,
+        #1D1A12 20px
+      ) !important;
+      border-color: #C4AB51 !important;
+      box-shadow: 3px 3px 0px #786A36 !important;
     }
     body.theme-jellykit .sched-card-item.direct {
-      border-color: rgba(234, 233, 226, 0.4) !important;
+      border-color: #EAE9E2 !important;
+      box-shadow: 3px 3px 0px #8E8C84 !important;
     }
     body.theme-jellykit .sched-card-item:hover {
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
+      box-shadow: 4px 4px 0px #A5A39A !important;
+      transform: translate(-1px, -1px) !important;
     }
     body.theme-jellykit .sched-perk-badge {
-      background: #20211E !important;
-      border: 1px solid #3A3B36 !important;
-      color: #E5C85B !important;
-      border-radius: 4px !important;
+      background: transparent !important;
+      border: 1px solid #8E8C84 !important;
+      color: #EAE9E2 !important;
+      border-radius: 2px !important;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
+      font-size: 10px !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
     }
     body.theme-jellykit .sched-day-block {
-      background: #141513 !important;
-      border: 1px solid #2F302C !important;
+      background: #181917 !important;
+      border: 1px solid #78766E !important;
       border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
 
     /* 24-Hour Account Cooldown & Unclaimed Benefits */
     body.theme-jellykit .account-status-card,
     body.theme-jellykit .unclaimed-card {
-      background: #141513 !important;
-      border: 1px solid #2F302C !important;
+      background: #181917 !important;
+      border: 1.5px solid #9B9990 !important;
       border-radius: 5px !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 3px 3px 0px #74726A !important;
     }
     body.theme-jellykit .account-status-card:hover,
     body.theme-jellykit .unclaimed-card:hover {
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
+      box-shadow: 4px 4px 0px #A5A39A !important;
+      transform: translate(-1px, -1px) !important;
     }
     body.theme-jellykit .account-status-card.ready {
-      border-color: rgba(120, 223, 158, 0.45) !important;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1D2B21,
+        #1D2B21 10px,
+        #17231A 10px,
+        #17231A 20px
+      ) !important;
+      border-color: #88D8A6 !important;
+      box-shadow: 3px 3px 0px #5B8C6D !important;
     }
     body.theme-jellykit .account-status-card.cooling {
-      border-color: rgba(229, 200, 91, 0.4) !important;
+      background: repeating-linear-gradient(
+        -45deg,
+        #262216,
+        #262216 10px,
+        #1D1A12 10px,
+        #1D1A12 20px
+      ) !important;
+      border-color: #C4AB51 !important;
+      box-shadow: 3px 3px 0px #786A36 !important;
+    }
+    body.theme-jellykit .unclaimed-card {
+      background: repeating-linear-gradient(
+        -45deg,
+        #1D2B21,
+        #1D2B21 10px,
+        #17231A 10px,
+        #17231A 20px
+      ) !important;
+      border-color: #88D8A6 !important;
+      box-shadow: 3px 3px 0px #5B8C6D !important;
     }
     body.theme-jellykit .account-status-card.active-filter,
     body.theme-jellykit .unclaimed-card.active-filter {
       border-color: #E5C85B !important;
-      background: rgba(229, 200, 91, 0.08) !important;
-      box-shadow: 0 0 0 1px #E5C85B !important;
+      box-shadow: 0 0 0 1px #E5C85B, 3px 3px 0px #E5C85B !important;
     }
     body.theme-jellykit .unclaimed-progress-bar {
       background: #111210 !important;
-      border: 1px solid #2C2D2A !important;
+      border: 1px solid #4A4B45 !important;
     }
     body.theme-jellykit .unclaimed-progress-fill {
       background: linear-gradient(90deg, #E5C85B, #78DF9E) !important;
@@ -5219,14 +5385,15 @@
     /* Bank Filter Pills, Brand Filter Pills & Bulk Bar */
     body.theme-jellykit .bank-pill,
     body.theme-jellykit .brand-pill {
-      background: #141513 !important;
-      border: 1px solid #353632 !important;
-      color: #959690 !important;
+      background: #181917 !important;
+      border: 1px solid #78766E !important;
+      color: #B6B5AD !important;
       border-radius: 4px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
     body.theme-jellykit .bank-pill:hover,
     body.theme-jellykit .brand-pill:hover {
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
       color: #F2F1EC !important;
     }
     body.theme-jellykit .bank-pill.active,
@@ -5234,15 +5401,15 @@
       background: #EAE9E2 !important;
       border-color: #EAE9E2 !important;
       color: #111210 !important;
-      font-weight: 700 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      font-weight: 800 !important;
+      box-shadow: 2px 2px 0px #78766E !important;
     }
     body.theme-jellykit .bank-pill-count,
     body.theme-jellykit .brand-pill-count {
       background: #222320 !important;
-      color: #959690 !important;
-      border: 1px solid #363733 !important;
-      border-radius: 3px !important;
+      color: #B6B5AD !important;
+      border: 1px solid #57564F !important;
+      border-radius: 2px !important;
     }
     body.theme-jellykit .bank-pill.active .bank-pill-count,
     body.theme-jellykit .brand-pill.active .brand-pill-count {
@@ -5253,7 +5420,7 @@
     body.theme-jellykit .bulk-actions-bar {
       background: #181917 !important;
       border: 1.5px solid #E5C85B !important;
-      box-shadow: 3px 3px 0px #000000 !important;
+      box-shadow: 3px 3px 0px #8B8980 !important;
       border-radius: 6px !important;
     }
 
@@ -5264,12 +5431,12 @@
     }
     body.theme-jellykit .matrix-table th,
     body.theme-jellykit th {
-      border-bottom: 1px solid #32332F !important;
+      border-bottom: 1px solid #4A4B45 !important;
     }
     body.theme-jellykit .matrix-table td,
     body.theme-jellykit td {
-      border-top: 1px solid #262724 !important;
-      border-right: 1px solid #262724 !important;
+      border-top: 1px solid #2A2B27 !important;
+      border-right: 1px solid #2A2B27 !important;
       color: #F2F1EC !important;
     }
     body.theme-jellykit tr:hover td,
@@ -5279,141 +5446,140 @@
     body.theme-jellykit .matrix-summary-row td {
       background: #141513 !important;
       color: #E5C85B !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
     }
     body.theme-jellykit .matrix-claim-btn {
       background: #20211E !important;
-      border: 1px solid #3D3E39 !important;
+      border: 1px solid #8E8C84 !important;
       color: #E5C85B !important;
       border-radius: 4px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
     body.theme-jellykit .matrix-claim-btn:hover {
       background: #E5C85B !important;
       color: #111210 !important;
-      border-color: #111210 !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      border-color: #EAE9E2 !important;
+      box-shadow: 2px 2px 0px #8E8C84 !important;
     }
     body.theme-jellykit .code-pill {
       background: #111210 !important;
       color: #E5C85B !important;
-      border: 1px solid #3B3C37 !important;
-      border-radius: 4px !important;
+      border: 1px solid #78766E !important;
+      border-radius: 3px !important;
       font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
     }
     body.theme-jellykit .history-date-filter-group {
       background: #181917 !important;
-      border: 1px solid #353632 !important;
+      border: 1px solid #78766E !important;
       border-radius: 4px !important;
     }
     body.theme-jellykit .history-date-filter-group input[type="date"] {
       background: #111210 !important;
-      border: 1px solid #353632 !important;
+      border: 1px solid #57564F !important;
       color: #F2F1EC !important;
     }
 
     /* Insights Progress Bars & Ranks */
     body.theme-jellykit .insight-prog-bar-wrap {
       background: #111210 !important;
-      border: 1px solid #2C2D2A !important;
+      border: 1px solid #3D3E38 !important;
     }
     body.theme-jellykit .buyer-rank-badge {
       background: #20211E !important;
       color: #EAE9E2 !important;
-      border: 1px solid #383935 !important;
-      border-radius: 4px !important;
+      border: 1px solid #78766E !important;
+      border-radius: 3px !important;
     }
     body.theme-jellykit .buyer-rank-badge.top-1 {
       background: #E5C85B !important;
       color: #111210 !important;
-      border-color: #111210 !important;
+      border-color: #EAE9E2 !important;
     }
 
     /* Settings Panel & Action Buttons */
-    body.theme-jellykit .settings-panel {
-      background: #141513 !important;
-      border-left: 1px solid #2F302C !important;
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.65) !important;
-    }
     body.theme-jellykit .settings-header {
       background: #141513 !important;
-      border-bottom: 1px solid #2C2D2A !important;
+      border-bottom: 1px solid #353631 !important;
     }
     body.theme-jellykit .settings-section {
-      border-bottom: 1px solid #2C2D2A !important;
+      border-bottom: 1px solid #2F302C !important;
     }
     body.theme-jellykit .settings-btn {
       background: #181917 !important;
-      border: 1px solid #353632 !important;
+      border: 1px solid #78766E !important;
       color: #F2F1EC !important;
       border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
     body.theme-jellykit .settings-btn:hover {
       background: #222320 !important;
       border-color: #E5C85B !important;
     }
     body.theme-jellykit .settings-btn.clear {
-      background: rgba(248, 113, 113, 0.12) !important;
+      background: rgba(248, 113, 113, 0.14) !important;
       color: #F87171 !important;
-      border-color: rgba(248, 113, 113, 0.35) !important;
+      border-color: rgba(248, 113, 113, 0.5) !important;
     }
     body.theme-jellykit .theme-picker-card {
       background: #181917 !important;
-      border: 1px solid #32332F !important;
+      border: 1px solid #6E6D66 !important;
       border-radius: 6px !important;
+      box-shadow: 2px 2px 0px #57564F !important;
     }
     body.theme-jellykit .theme-picker-card.active {
       border-color: #E5C85B !important;
-      box-shadow: 2px 2px 0px #000000, 0 0 0 1px #E5C85B !important;
+      box-shadow: 2px 2px 0px #E5C85B, 0 0 0 1px #E5C85B !important;
     }
 
     /* Modals & Omnisearch */
     body.theme-jellykit .modal-backdrop {
-      background: rgba(8, 9, 8, 0.78) !important;
+      background: rgba(8, 9, 8, 0.8) !important;
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
     }
     body.theme-jellykit .modal-header,
     body.theme-jellykit .modal-footer {
       background: #181917 !important;
-      border-color: #2C2D2A !important;
+      border-color: #353631 !important;
     }
     body.theme-jellykit .modal-close {
       background: #20211E !important;
-      border: 1px solid #383935 !important;
-      color: #959690 !important;
+      border: 1px solid #8E8C84 !important;
+      color: #EAE9E2 !important;
       border-radius: 4px !important;
+      box-shadow: 2px 2px 0px #63625B !important;
     }
     body.theme-jellykit .modal-close:hover {
       border-color: #E5C85B !important;
-      color: #F2F1EC !important;
+      color: #E5C85B !important;
     }
     body.theme-jellykit .omnisearch-modal {
       background: #181917 !important;
-      border: 1.5px solid #E5C85B !important;
-      box-shadow: 6px 6px 0px #000000 !important;
+      border: 1.5px solid #EAE9E2 !important;
+      box-shadow: 5px 5px 0px #8B8980 !important;
       border-radius: 6px !important;
     }
     body.theme-jellykit .omnisearch-header {
       background: #141513 !important;
-      border-bottom: 1px solid #2C2D2A !important;
+      border-bottom: 1px solid #353631 !important;
     }
     body.theme-jellykit .omnisearch-input {
       color: #F2F1EC !important;
     }
     body.theme-jellykit .omnisearch-item {
-      border-bottom: 1px solid #222320 !important;
+      border-bottom: 1px solid #262724 !important;
     }
     body.theme-jellykit .omnisearch-item:hover,
     body.theme-jellykit .omnisearch-item.selected {
-      background: #20211E !important;
+      background: #222320 !important;
     }
     body.theme-jellykit .omnisearch-footer {
       background: #141513 !important;
-      border-top: 1px solid #2C2D2A !important;
-      color: #959690 !important;
+      border-top: 1px solid #353631 !important;
+      color: #9C9B94 !important;
     }
     body.theme-jellykit .empty-state {
-      border: 1.5px dashed #3A3B36 !important;
+      border: 1.5px dashed #6E6D66 !important;
       border-radius: 6px !important;
       background: #141513 !important;
     }
@@ -5424,16 +5590,16 @@
     }
     body.theme-jellykit .app-lock-card {
       background: #181917 !important;
-      border: 1.5px solid #3A3B36 !important;
-      box-shadow: 5px 5px 0px #000000 !important;
+      border: 1.5px solid #9B9990 !important;
+      box-shadow: 5px 5px 0px #74726A !important;
       border-radius: 6px !important;
     }
     body.theme-jellykit .keypad-btn {
       background: #20211E !important;
-      border: 1px solid #383935 !important;
+      border: 1px solid #8E8C84 !important;
       color: #F2F1EC !important;
       border-radius: 5px !important;
-      box-shadow: 2px 2px 0px #000000 !important;
+      box-shadow: 2px 2px 0px #6E6C64 !important;
     }
     body.theme-jellykit .keypad-btn:hover {
       border-color: #E5C85B !important;
@@ -5444,48 +5610,49 @@
       color: #111210 !important;
     }
     body.theme-jellykit .pin-dot {
-      background: #2C2D2A !important;
+      background: #353631 !important;
     }
     body.theme-jellykit .pin-dot.filled {
       background: #E5C85B !important;
     }
     body.theme-jellykit .toggle-slider {
       background: #111210 !important;
-      border-color: #3A3B36 !important;
+      border-color: #78766E !important;
     }
     body.theme-jellykit .toggle-switch input:checked + .toggle-slider {
       background: #E5C85B !important;
-      border-color: #E5C85B !important;
+      border-color: #EAE9E2 !important;
     }
     body.theme-jellykit .toggle-switch input:checked + .toggle-slider::before {
       background: #111210 !important;
     }
     body.theme-jellykit .toast {
       background: #181917 !important;
-      border: 1.5px solid #3A3B36 !important;
-      box-shadow: 4px 4px 0px #000000 !important;
+      border: 1.5px solid #9B9990 !important;
+      box-shadow: 4px 4px 0px #74726A !important;
       border-radius: 5px !important;
     }
-    body.theme-jellykit .toast.success { border-color: #78DF9E !important; color: #78DF9E !important; }
+    body.theme-jellykit .toast.success { border-color: #78DF9E !important; color: #78DF9E !important; box-shadow: 4px 4px 0px #5B8C6D !important; }
     body.theme-jellykit .toast.error { border-color: #F87171 !important; color: #F87171 !important; }
-    body.theme-jellykit .toast.info { border-color: #E5C85B !important; color: #E5C85B !important; }
+    body.theme-jellykit .toast.info { border-color: #E5C85B !important; color: #E5C85B !important; box-shadow: 4px 4px 0px #8B7B3A !important; }
     body.theme-jellykit .alert-strip {
-      background: rgba(229, 200, 91, 0.12) !important;
-      border: 1px solid rgba(229, 200, 91, 0.45) !important;
+      background: rgba(229, 200, 91, 0.14) !important;
+      border: 1px solid #E5C85B !important;
       color: #E5C85B !important;
       border-radius: 5px !important;
+      box-shadow: 2px 2px 0px rgba(229, 200, 91, 0.35) !important;
     }
     body.theme-jellykit .confirm-overlay {
       background: rgba(8, 9, 8, 0.85) !important;
     }
     body.theme-jellykit .benefit-builder-row {
       background: #141513 !important;
-      border: 1px solid #2F302C !important;
+      border: 1px solid #57564F !important;
     }
     body.theme-jellykit .benefit-remove {
-      background: rgba(248, 113, 113, 0.12) !important;
+      background: rgba(248, 113, 113, 0.14) !important;
       color: #F87171 !important;
-      border: 1px solid rgba(248, 113, 113, 0.35) !important;
+      border: 1px solid rgba(248, 113, 113, 0.5) !important;
     }
   </style>
 </head>
@@ -5645,14 +5812,18 @@
         <path d="M28.5 4.5C28.5 6.5 29.8 7.8 31.8 7.8C29.8 7.8 28.5 9.1 28.5 11.1C28.5 9.1 27.2 7.8 25.2 7.8C27.2 7.8 28.5 6.5 28.5 4.5Z" fill="#FDE047"/>
       </svg>
 
-      <!-- JellyKit Studio Logo (Obsidian & Butter Yellow) -->
+      <!-- JellyKit Studio Logo (Obsidian, 4-Color Mosaic & Butter Yellow) -->
       <svg class="logo-svg-jellykit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-        <rect width="36" height="36" rx="7" fill="#111210" stroke="#E5C85B" stroke-width="1.5"/>
-        <rect x="5.5" y="9.5" width="25" height="17" rx="2.5" fill="#181917" stroke="#EAE9E2" stroke-width="1.8"/>
-        <rect x="8.5" y="14" width="4.5" height="3.5" rx="0.8" fill="#E5C85B" />
-        <path d="M16 22.5L20.5 13.5H23.5L19 22.5H16Z" fill="#EAE9E2"/>
-        <path d="M21 22.5L25.5 13.5H27.5L23 22.5H21Z" fill="#E5C85B"/>
-        <path d="M28.5 4.5C28.5 6.5 29.8 7.8 31.8 7.8C29.8 7.8 28.5 9.1 28.5 11.1C28.5 9.1 27.2 7.8 25.2 7.8C27.2 7.8 28.5 6.5 28.5 4.5Z" fill="#78DF9E"/>
+        <rect width="36" height="36" rx="6" fill="#111210" stroke="#9B9990" stroke-width="1.5"/>
+        <rect x="4.5" y="10.5" width="24" height="16.5" rx="2.5" fill="#181917" stroke="#EAE9E2" stroke-width="1.7"/>
+        <rect x="7.5" y="14.5" width="4.5" height="3.5" rx="0.8" fill="#E5C85B" />
+        <path d="M14.5 22.5L18.5 14H21.2L17.2 22.5H14.5Z" fill="#EAE9E2"/>
+        <path d="M19.2 22.5L23.2 14H25.2L21.2 22.5H19.2Z" fill="#E5C85B"/>
+        <!-- 2x2 JellyKit Mosaic Badge -->
+        <rect x="24" y="4" width="4.5" height="4.5" rx="1" fill="#60A5FA"/>
+        <rect x="29.5" y="4" width="4.5" height="4.5" rx="1" fill="#F87171"/>
+        <rect x="24" y="9.5" width="4.5" height="4.5" rx="1" fill="#E5C85B"/>
+        <rect x="29.5" y="9.5" width="4.5" height="4.5" rx="1" fill="#78DF9E"/>
       </svg>
     </div>
     <span>RuPay Perks</span>
