@@ -23,13 +23,22 @@
     (function() {
       try {
         var t = localStorage.getItem('rupay_perks_theme') || 'editorial';
+        document.documentElement.classList.remove('theme-editorial', 'theme-jellykit');
         if (t === 'editorial') {
           document.documentElement.classList.add('theme-editorial');
           document.documentElement.setAttribute('data-theme', 'editorial');
           var fav = document.getElementById('favicon-svg');
           if (fav) fav.setAttribute('href', 'favicon-editorial.svg');
+        } else if (t === 'jellykit') {
+          document.documentElement.classList.add('theme-jellykit');
+          document.documentElement.setAttribute('data-theme', 'jellykit');
+          var metaC = document.getElementById('meta-theme-color');
+          if (metaC) metaC.setAttribute('content', '#111210');
+          var metaA = document.getElementById('meta-apple-status-bar');
+          if (metaA) metaA.setAttribute('content', 'black-translucent');
+          var fav = document.getElementById('favicon-svg');
+          if (fav) fav.setAttribute('href', 'favicon-jellykit.svg');
         } else {
-          document.documentElement.classList.remove('theme-editorial');
           document.documentElement.setAttribute('data-theme', 'dark');
           var metaC = document.getElementById('meta-theme-color');
           if (metaC) metaC.setAttribute('content', '#0d0d14');
@@ -131,10 +140,13 @@
       height: 100%;
       display: block;
     }
-    .logo-svg-editorial { display: none !important; }
+    .logo-svg-editorial,
+    .logo-svg-jellykit { display: none !important; }
     .logo-svg-dark { display: block !important; }
-    body.theme-editorial .logo-svg-dark { display: none !important; }
+    body.theme-editorial .logo-svg-dark,
+    body.theme-jellykit .logo-svg-dark { display: none !important; }
     body.theme-editorial .logo-svg-editorial { display: block !important; }
+    body.theme-jellykit .logo-svg-jellykit { display: block !important; }
     .nav-tabs {
       display: flex;
       align-items: center;
@@ -3642,6 +3654,26 @@
       border-radius: 4px;
       box-shadow: 0 0 6px rgba(124, 58, 237, 0.6);
     }
+    .swatch-jellykit {
+      background: #111210;
+      border-color: #383935;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .swatch-jellykit .swatch-jk-top {
+      width: 22px;
+      height: 6px;
+      background: #EAE9E2;
+      border-radius: 2px;
+    }
+    .swatch-jellykit .swatch-jk-cta {
+      width: 24px;
+      height: 10px;
+      background: #E5C85B;
+      border: 1px solid #111210;
+      border-radius: 3px;
+      box-shadow: 2px 2px 0 #000000;
+    }
     .theme-card-info {
       flex: 1;
       min-width: 0;
@@ -4568,6 +4600,893 @@
     body.theme-editorial .pin-dot.filled {
       background: #C2542D !important;
     }
+
+    /* ==============================================================
+       JELLYKIT STUDIO (OBSIDIAN & BUTTER YELLOW) DESIGN SYSTEM
+       Aesthetic inspired by jellykit.site:
+       - Deep matte obsidian canvas (#111210) & charcoal surfaces (#181917)
+       - Warm butter-yellow / mustard primary CTA & highlight blocks (#E5C85B)
+       - Crisp bone-cream active tabs & filter pills (#EAE9E2 w/ ink text)
+       - Mint utility readiness tags (#78DF9E)
+       - Technical monospace uppercase labels & keycap badges
+       - Sharp 4px-6px neo-brutalist borders & crisp offset black shadows
+       ============================================================== */
+    html.theme-jellykit,
+    body.theme-jellykit {
+      --bg: #111210;
+      --surface: #151614;
+      --card-surface: #181917;
+      --elevated: #20211E;
+      --primary: #E5C85B;
+      --primary-light: #F0D56E;
+      --secondary: #EAE9E2;
+      --success: #78DF9E;
+      --warning: #E5C85B;
+      --danger: #F87171;
+      --text-primary: #F2F1EC;
+      --text-secondary: #959690;
+      --border: #2C2D2A;
+      --border-solid: #363733;
+      --radius: 6px;
+      --radius-sm: 4px;
+      --radius-xs: 3px;
+      --shadow: 3px 3px 0px #000000;
+      --transition: 0.14s ease;
+      background-color: #111210;
+      background-image: none;
+      color: #F2F1EC;
+    }
+
+    /* Scrollbars in JellyKit */
+    body.theme-jellykit ::-webkit-scrollbar-track { background: #141513; }
+    body.theme-jellykit ::-webkit-scrollbar-thumb { background: #343531; border-radius: 3px; }
+    body.theme-jellykit ::-webkit-scrollbar-thumb:hover { background: #4A4B45; }
+
+    /* Crisp Utility Navbar */
+    body.theme-jellykit .navbar {
+      background: #111210 !important;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 1px solid #2C2D2A !important;
+      box-shadow: none !important;
+    }
+    body.theme-jellykit .nav-brand {
+      color: #F2F1EC !important;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    body.theme-jellykit .nav-tab {
+      color: #959690;
+      border-radius: 5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border: 1px solid transparent;
+    }
+    body.theme-jellykit .nav-tab:hover {
+      color: #F2F1EC;
+      background: #1B1C19;
+      border-color: #2E2F2B;
+    }
+    body.theme-jellykit .nav-tab.active {
+      color: #111210 !important;
+      background: #EAE9E2 !important;
+      border: 1px solid #EAE9E2 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .nav-search-btn {
+      background: #141513 !important;
+      border: 1px solid #363733 !important;
+      border-radius: 5px !important;
+      color: #959690 !important;
+      box-shadow: none !important;
+    }
+    body.theme-jellykit .nav-search-btn:hover {
+      border-color: #E5C85B !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .nav-search-kbd {
+      background: #1E1F1C !important;
+      border: 1px solid #4A4B46 !important;
+      color: #F2F1EC !important;
+      border-radius: 3px !important;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
+    }
+    body.theme-jellykit .btn-icon,
+    body.theme-jellykit .nav-theme-btn {
+      background: #181917 !important;
+      border: 1px solid #353632 !important;
+      border-radius: 5px !important;
+      color: #EAE9E2 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .btn-icon:hover,
+    body.theme-jellykit .nav-theme-btn:hover {
+      border-color: #E5C85B !important;
+      color: #E5C85B !important;
+      background: #20211E !important;
+    }
+
+    /* Mobile Bottom Navigation Bar */
+    body.theme-jellykit .mobile-bottom-nav {
+      background: #111210 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-top: 1px solid #2C2D2A !important;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.6) !important;
+    }
+    body.theme-jellykit .mobile-bottom-nav .nav-tab {
+      color: #82837D !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.theme-jellykit .mobile-bottom-nav .nav-tab.active {
+      color: #E5C85B !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .mobile-bottom-nav .nav-tab.active .tab-svg {
+      stroke: #E5C85B !important;
+      filter: none !important;
+    }
+
+    /* Typography, Technical Labels & Marker Highlights */
+    body.theme-jellykit .page-title,
+    body.theme-jellykit .scheduler-title,
+    body.theme-jellykit .card-widget-title,
+    body.theme-jellykit .cooldown-title,
+    body.theme-jellykit .smart-finder-title,
+    body.theme-jellykit .modal-title,
+    body.theme-jellykit .settings-title {
+      font-weight: 800 !important;
+      letter-spacing: -0.025em !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .page-subtitle,
+    body.theme-jellykit .scheduler-subtitle,
+    body.theme-jellykit .cooldown-subtitle,
+    body.theme-jellykit .card-widget-sub {
+      color: #959690 !important;
+    }
+    body.theme-jellykit .stat-label,
+    body.theme-jellykit .sched-metric-label,
+    body.theme-jellykit .cycle-risk-label,
+    body.theme-jellykit .kpi-label,
+    body.theme-jellykit .settings-section-title,
+    body.theme-jellykit th,
+    body.theme-jellykit .matrix-table th,
+    body.theme-jellykit .omnisearch-group-title {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.08em !important;
+      font-size: 10.5px !important;
+      color: #959690 !important;
+    }
+    body.theme-jellykit .marker-highlight {
+      background: #E5C85B !important;
+      color: #111210 !important;
+      padding: 1px 6px !important;
+      border-radius: 3px !important;
+      font-weight: 800 !important;
+    }
+
+    /* Buttons: Butter Yellow CTA (#E5C85B) & Matte Charcoal Secondary */
+    body.theme-jellykit .btn-primary,
+    body.theme-jellykit #btn-dashboard-sms-log,
+    body.theme-jellykit #btn-dash-open-matrix,
+    body.theme-jellykit .smart-claim-btn,
+    body.theme-jellykit .sched-btn-claim.ready,
+    body.theme-jellykit .sched-btn-claim.direct {
+      background: #E5C85B !important;
+      color: #111210 !important;
+      border: 1.5px solid #111210 !important;
+      border-radius: 5px !important;
+      font-weight: 700 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .btn-primary:hover,
+    body.theme-jellykit #btn-dashboard-sms-log:hover,
+    body.theme-jellykit #btn-dash-open-matrix:hover,
+    body.theme-jellykit .smart-claim-btn:hover,
+    body.theme-jellykit .sched-btn-claim.ready:hover,
+    body.theme-jellykit .sched-btn-claim.direct:hover {
+      background: #F0D56E !important;
+      color: #111210 !important;
+      border-color: #111210 !important;
+      box-shadow: 3px 3px 0px #000000 !important;
+      transform: translate(-1px, -1px) !important;
+      filter: none !important;
+    }
+    body.theme-jellykit .btn-secondary,
+    body.theme-jellykit .sched-btn-copy {
+      background: #181917 !important;
+      color: #F2F1EC !important;
+      border: 1px solid #3B3C38 !important;
+      border-radius: 5px !important;
+      font-weight: 600 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .btn-secondary:hover,
+    body.theme-jellykit .sched-btn-copy:hover {
+      background: #232421 !important;
+      border-color: #E5C85B !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .btn-danger {
+      background: rgba(248, 113, 113, 0.12) !important;
+      color: #F87171 !important;
+      border: 1px solid rgba(248, 113, 113, 0.4) !important;
+      border-radius: 5px !important;
+    }
+    body.theme-jellykit .btn-danger:hover {
+      background: rgba(248, 113, 113, 0.22) !important;
+    }
+    body.theme-jellykit #btn-history-copy-tsv,
+    body.theme-jellykit #btn-history-export-csv,
+    body.theme-jellykit #btn-history-sms-log,
+    body.theme-jellykit #btn-history-csv-diff,
+    body.theme-jellykit #btn-bulk-used,
+    body.theme-jellykit #btn-bulk-whatsapp,
+    body.theme-jellykit #btn-open-perks-catalog,
+    body.theme-jellykit #btn-vercel-sync-now {
+      background: #181917 !important;
+      color: #EAE9E2 !important;
+      border: 1px solid #3B3C38 !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit #btn-history-sms-log,
+    body.theme-jellykit #btn-bulk-used {
+      border-color: rgba(229, 200, 91, 0.45) !important;
+      color: #E5C85B !important;
+    }
+    body.theme-jellykit #btn-history-copy-tsv,
+    body.theme-jellykit #btn-history-export-csv,
+    body.theme-jellykit #btn-bulk-whatsapp {
+      border-color: rgba(120, 223, 158, 0.45) !important;
+      color: #78DF9E !important;
+    }
+    body.theme-jellykit #btn-dash-view-expiring-vouchers,
+    body.theme-jellykit #btn-filter-expiring-now {
+      background: #E5C85B !important;
+      color: #111210 !important;
+      border: 1.5px solid #111210 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+
+    /* Matte Obsidian Cards & Brutalist Structural Borders */
+    body.theme-jellykit .stat-card,
+    body.theme-jellykit .card-widget,
+    body.theme-jellykit .claim-scheduler-section,
+    body.theme-jellykit .cycle-expiry-section,
+    body.theme-jellykit .smart-finder-section,
+    body.theme-jellykit .accounts-cooldown-section,
+    body.theme-jellykit .unclaimed-benefits-section,
+    body.theme-jellykit .dashboard-bank-filter-section,
+    body.theme-jellykit .insight-kpi-card,
+    body.theme-jellykit .card,
+    body.theme-jellykit .matrix-table-card,
+    body.theme-jellykit .table-wrap,
+    body.theme-jellykit .modal,
+    body.theme-jellykit .settings-panel,
+    body.theme-jellykit .confirm-box {
+      background: #181917 !important;
+      border: 1px solid #2F302C !important;
+      box-shadow: 3px 3px 0px #000000 !important;
+      border-radius: 6px !important;
+    }
+    body.theme-jellykit .stat-card:hover {
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .stat-value {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+    body.theme-jellykit .stat-value.primary { color: #E5C85B !important; }
+    body.theme-jellykit .stat-value.success { color: #78DF9E !important; }
+    body.theme-jellykit .stat-value.warning { color: #F0D56E !important; }
+    body.theme-jellykit .stat-value.danger { color: #F87171 !important; }
+    body.theme-jellykit .stat-value.secondary { color: #EAE9E2 !important; }
+
+    /* Highlighted Alert & Expiry Banner (JellyKit Mustard Accent Box) */
+    body.theme-jellykit #dash-voucher-expiry-banner,
+    body.theme-jellykit #voucher-expiring-soon-banner {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E5C85B,
+        #E5C85B 12px,
+        #DEC050 12px,
+        #DEC050 24px
+      ) !important;
+      border: 1.5px solid #111210 !important;
+      box-shadow: 4px 4px 0px #000000 !important;
+      border-radius: 6px !important;
+      color: #111210 !important;
+    }
+    body.theme-jellykit #dash-voucher-expiry-banner *,
+    body.theme-jellykit #voucher-expiring-soon-banner * {
+      color: #111210 !important;
+    }
+    body.theme-jellykit #voucher-pending-codes-banner {
+      background: #181917 !important;
+      border: 1.5px dashed #E5C85B !important;
+      border-radius: 6px !important;
+      color: #F2F1EC !important;
+      box-shadow: 3px 3px 0px #000000 !important;
+    }
+    body.theme-jellykit #btn-view-pending-history {
+      background: #20211E !important;
+      border: 1px solid #E5C85B !important;
+      color: #E5C85B !important;
+    }
+
+    /* Card Widget Internals */
+    body.theme-jellykit .card-widget-header {
+      border-bottom: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .card-number {
+      color: #E5C85B !important;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .card-account-pill {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+      color: #959690 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .card-account-pill:hover {
+      background: #20211E !important;
+      color: #F2F1EC !important;
+      border-color: #4A4B45 !important;
+    }
+    body.theme-jellykit .card-account-pill.active {
+      background: #EAE9E2 !important;
+      border-color: #EAE9E2 !important;
+      color: #111210 !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .benefit-row {
+      border-bottom: 1px solid #252623 !important;
+    }
+    body.theme-jellykit .benefit-name {
+      color: #F2F1EC !important;
+    }
+
+    /* Badges & Status Pills (Mint Green, Butter Yellow, Bone Cream) */
+    body.theme-jellykit .badge {
+      border-radius: 4px !important;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .badge-primary {
+      background: rgba(234, 233, 226, 0.1) !important;
+      color: #EAE9E2 !important;
+      border: 1px solid #454640 !important;
+    }
+    body.theme-jellykit .badge-secondary,
+    body.theme-jellykit .badge-used {
+      background: rgba(234, 233, 226, 0.14) !important;
+      color: #F2F1EC !important;
+      border: 1px solid rgba(234, 233, 226, 0.3) !important;
+    }
+    body.theme-jellykit .badge-success,
+    body.theme-jellykit .badge-sold,
+    body.theme-jellykit #smart-finder-ready-badge,
+    body.theme-jellykit #accounts-ready-count,
+    body.theme-jellykit #unclaimed-total-badge,
+    body.theme-jellykit #scheduler-health-badge {
+      background: rgba(120, 223, 158, 0.15) !important;
+      color: #78DF9E !important;
+      border: 1px solid rgba(120, 223, 158, 0.45) !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .badge-warning,
+    body.theme-jellykit .badge-pending,
+    body.theme-jellykit .cycle-countdown-pill,
+    body.theme-jellykit .unclaimed-count-badge,
+    body.theme-jellykit .smart-cooling-badge,
+    body.theme-jellykit .sched-btn-claim.cooling,
+    body.theme-jellykit #accounts-cooling-count {
+      background: rgba(229, 200, 91, 0.15) !important;
+      color: #E5C85B !important;
+      border: 1px solid rgba(229, 200, 91, 0.45) !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .badge-danger {
+      background: rgba(248, 113, 113, 0.14) !important;
+      color: #F87171 !important;
+      border: 1px solid rgba(248, 113, 113, 0.4) !important;
+    }
+    body.theme-jellykit .badge-gray {
+      background: #20211E !important;
+      color: #959690 !important;
+      border: 1px solid #353632 !important;
+    }
+
+    /* Form Controls & Inputs */
+    body.theme-jellykit .form-control,
+    body.theme-jellykit .filter-select,
+    body.theme-jellykit .sched-select {
+      background: #111210 !important;
+      border: 1px solid #363733 !important;
+      border-radius: 4px !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .form-control:focus,
+    body.theme-jellykit .filter-select:focus,
+    body.theme-jellykit .sched-select:focus {
+      border-color: #E5C85B !important;
+      box-shadow: 0 0 0 2px rgba(229, 200, 91, 0.2) !important;
+    }
+    body.theme-jellykit .form-label {
+      color: #959690 !important;
+    }
+
+    /* Cycle Expiry Section */
+    body.theme-jellykit .cycle-expiry-badge {
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .cycle-var-amount,
+    body.theme-jellykit .cycle-risk-value {
+      color: #E5C85B !important;
+      font-variant-numeric: tabular-nums;
+    }
+    body.theme-jellykit .cycle-progress-bar {
+      background: #111210 !important;
+      border: 1px solid #2C2D2A !important;
+      border-radius: 3px !important;
+    }
+    body.theme-jellykit .cycle-progress-fill {
+      background: linear-gradient(90deg, #E5C85B, #78DF9E) !important;
+      border-radius: 2px !important;
+    }
+    body.theme-jellykit .cycle-breakdown-bar {
+      border-top: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .cycle-cat-pill,
+    body.theme-jellykit .cycle-pending-toggle {
+      background: #141513 !important;
+      border: 1px solid #353632 !important;
+      color: #F2F1EC !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .cycle-cat-pill:hover,
+    body.theme-jellykit .cycle-pending-toggle:hover {
+      border-color: #E5C85B !important;
+      background: #20211E !important;
+    }
+    body.theme-jellykit .cycle-cat-val {
+      color: #E5C85B !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .cycle-pending-toggle.active {
+      background: #EAE9E2 !important;
+      color: #111210 !important;
+      border-color: #EAE9E2 !important;
+    }
+
+    /* Smart Finder */
+    body.theme-jellykit .smart-perk-btn {
+      background: #141513 !important;
+      border: 1px solid #333430 !important;
+      color: #959690 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .smart-perk-btn:hover {
+      border-color: #E5C85B !important;
+      color: #F2F1EC !important;
+      background: #20211E !important;
+    }
+    body.theme-jellykit .smart-perk-btn.active {
+      background: #E5C85B !important;
+      border-color: #111210 !important;
+      color: #111210 !important;
+      font-weight: 700 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .smart-perk-count {
+      background: #20211E !important;
+      color: #959690 !important;
+      border: 1px solid #363733 !important;
+      border-radius: 3px !important;
+    }
+    body.theme-jellykit .smart-perk-btn.active .smart-perk-count {
+      background: rgba(17, 18, 16, 0.16) !important;
+      color: #111210 !important;
+      border-color: rgba(17, 18, 16, 0.25) !important;
+    }
+    body.theme-jellykit .smart-card-item {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .smart-card-item.ready {
+      border-color: rgba(120, 223, 158, 0.45) !important;
+    }
+    body.theme-jellykit .smart-card-item.cooling {
+      border-color: rgba(229, 200, 91, 0.35) !important;
+    }
+    body.theme-jellykit .smart-card-item:hover {
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .smart-remaining-badge {
+      color: #78DF9E !important;
+      font-weight: 700 !important;
+    }
+
+    /* Claim Scheduler Section */
+    body.theme-jellykit .claim-scheduler-section::before {
+      background: #E5C85B !important;
+    }
+    body.theme-jellykit .scheduler-metrics-row {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+      border-radius: 5px !important;
+    }
+    body.theme-jellykit .sched-metric:not(:last-child) {
+      border-right: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .sched-metric-num.primary { color: #E5C85B !important; }
+    body.theme-jellykit .sched-metric-num.warning { color: #F0D56E !important; }
+    body.theme-jellykit .sched-metric-num.secondary { color: #EAE9E2 !important; }
+    body.theme-jellykit .sched-metric-num.success { color: #78DF9E !important; }
+    body.theme-jellykit .scheduler-nav-bar {
+      border-bottom: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .sched-tab-btn {
+      background: #141513 !important;
+      border: 1px solid #333430 !important;
+      color: #959690 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .sched-tab-btn:hover {
+      background: #20211E !important;
+      color: #F2F1EC !important;
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .sched-tab-btn.active {
+      background: #EAE9E2 !important;
+      color: #111210 !important;
+      border-color: #EAE9E2 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .sched-card-item {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .sched-card-item.ready {
+      border-color: rgba(120, 223, 158, 0.45) !important;
+    }
+    body.theme-jellykit .sched-card-item.cooling {
+      border-color: rgba(229, 200, 91, 0.4) !important;
+    }
+    body.theme-jellykit .sched-card-item.direct {
+      border-color: rgba(234, 233, 226, 0.4) !important;
+    }
+    body.theme-jellykit .sched-card-item:hover {
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .sched-perk-badge {
+      background: #20211E !important;
+      border: 1px solid #3A3B36 !important;
+      color: #E5C85B !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .sched-day-block {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+      border-radius: 5px !important;
+    }
+
+    /* 24-Hour Account Cooldown & Unclaimed Benefits */
+    body.theme-jellykit .account-status-card,
+    body.theme-jellykit .unclaimed-card {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .account-status-card:hover,
+    body.theme-jellykit .unclaimed-card:hover {
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .account-status-card.ready {
+      border-color: rgba(120, 223, 158, 0.45) !important;
+    }
+    body.theme-jellykit .account-status-card.cooling {
+      border-color: rgba(229, 200, 91, 0.4) !important;
+    }
+    body.theme-jellykit .account-status-card.active-filter,
+    body.theme-jellykit .unclaimed-card.active-filter {
+      border-color: #E5C85B !important;
+      background: rgba(229, 200, 91, 0.08) !important;
+      box-shadow: 0 0 0 1px #E5C85B !important;
+    }
+    body.theme-jellykit .unclaimed-progress-bar {
+      background: #111210 !important;
+      border: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .unclaimed-progress-fill {
+      background: linear-gradient(90deg, #E5C85B, #78DF9E) !important;
+    }
+
+    /* Bank Filter Pills, Brand Filter Pills & Bulk Bar */
+    body.theme-jellykit .bank-pill,
+    body.theme-jellykit .brand-pill {
+      background: #141513 !important;
+      border: 1px solid #353632 !important;
+      color: #959690 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .bank-pill:hover,
+    body.theme-jellykit .brand-pill:hover {
+      border-color: #E5C85B !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .bank-pill.active,
+    body.theme-jellykit .brand-pill.active {
+      background: #EAE9E2 !important;
+      border-color: #EAE9E2 !important;
+      color: #111210 !important;
+      font-weight: 700 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .bank-pill-count,
+    body.theme-jellykit .brand-pill-count {
+      background: #222320 !important;
+      color: #959690 !important;
+      border: 1px solid #363733 !important;
+      border-radius: 3px !important;
+    }
+    body.theme-jellykit .bank-pill.active .bank-pill-count,
+    body.theme-jellykit .brand-pill.active .brand-pill-count {
+      background: #111210 !important;
+      color: #E5C85B !important;
+      border-color: #111210 !important;
+    }
+    body.theme-jellykit .bulk-actions-bar {
+      background: #181917 !important;
+      border: 1.5px solid #E5C85B !important;
+      box-shadow: 3px 3px 0px #000000 !important;
+      border-radius: 6px !important;
+    }
+
+    /* Claim Matrix & Standard Tables */
+    body.theme-jellykit .matrix-table th,
+    body.theme-jellykit thead {
+      background: #141513 !important;
+    }
+    body.theme-jellykit .matrix-table th,
+    body.theme-jellykit th {
+      border-bottom: 1px solid #32332F !important;
+    }
+    body.theme-jellykit .matrix-table td,
+    body.theme-jellykit td {
+      border-top: 1px solid #262724 !important;
+      border-right: 1px solid #262724 !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit tr:hover td,
+    body.theme-jellykit .matrix-table tr:hover td {
+      background: #1E1F1C !important;
+    }
+    body.theme-jellykit .matrix-summary-row td {
+      background: #141513 !important;
+      color: #E5C85B !important;
+      font-weight: 700 !important;
+    }
+    body.theme-jellykit .matrix-claim-btn {
+      background: #20211E !important;
+      border: 1px solid #3D3E39 !important;
+      color: #E5C85B !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .matrix-claim-btn:hover {
+      background: #E5C85B !important;
+      color: #111210 !important;
+      border-color: #111210 !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .code-pill {
+      background: #111210 !important;
+      color: #E5C85B !important;
+      border: 1px solid #3B3C37 !important;
+      border-radius: 4px !important;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace !important;
+    }
+    body.theme-jellykit .history-date-filter-group {
+      background: #181917 !important;
+      border: 1px solid #353632 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .history-date-filter-group input[type="date"] {
+      background: #111210 !important;
+      border: 1px solid #353632 !important;
+      color: #F2F1EC !important;
+    }
+
+    /* Insights Progress Bars & Ranks */
+    body.theme-jellykit .insight-prog-bar-wrap {
+      background: #111210 !important;
+      border: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .buyer-rank-badge {
+      background: #20211E !important;
+      color: #EAE9E2 !important;
+      border: 1px solid #383935 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .buyer-rank-badge.top-1 {
+      background: #E5C85B !important;
+      color: #111210 !important;
+      border-color: #111210 !important;
+    }
+
+    /* Settings Panel & Action Buttons */
+    body.theme-jellykit .settings-panel {
+      background: #141513 !important;
+      border-left: 1px solid #2F302C !important;
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.65) !important;
+    }
+    body.theme-jellykit .settings-header {
+      background: #141513 !important;
+      border-bottom: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .settings-section {
+      border-bottom: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .settings-btn {
+      background: #181917 !important;
+      border: 1px solid #353632 !important;
+      color: #F2F1EC !important;
+      border-radius: 5px !important;
+    }
+    body.theme-jellykit .settings-btn:hover {
+      background: #222320 !important;
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .settings-btn.clear {
+      background: rgba(248, 113, 113, 0.12) !important;
+      color: #F87171 !important;
+      border-color: rgba(248, 113, 113, 0.35) !important;
+    }
+    body.theme-jellykit .theme-picker-card {
+      background: #181917 !important;
+      border: 1px solid #32332F !important;
+      border-radius: 6px !important;
+    }
+    body.theme-jellykit .theme-picker-card.active {
+      border-color: #E5C85B !important;
+      box-shadow: 2px 2px 0px #000000, 0 0 0 1px #E5C85B !important;
+    }
+
+    /* Modals & Omnisearch */
+    body.theme-jellykit .modal-backdrop {
+      background: rgba(8, 9, 8, 0.78) !important;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    body.theme-jellykit .modal-header,
+    body.theme-jellykit .modal-footer {
+      background: #181917 !important;
+      border-color: #2C2D2A !important;
+    }
+    body.theme-jellykit .modal-close {
+      background: #20211E !important;
+      border: 1px solid #383935 !important;
+      color: #959690 !important;
+      border-radius: 4px !important;
+    }
+    body.theme-jellykit .modal-close:hover {
+      border-color: #E5C85B !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .omnisearch-modal {
+      background: #181917 !important;
+      border: 1.5px solid #E5C85B !important;
+      box-shadow: 6px 6px 0px #000000 !important;
+      border-radius: 6px !important;
+    }
+    body.theme-jellykit .omnisearch-header {
+      background: #141513 !important;
+      border-bottom: 1px solid #2C2D2A !important;
+    }
+    body.theme-jellykit .omnisearch-input {
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .omnisearch-item {
+      border-bottom: 1px solid #222320 !important;
+    }
+    body.theme-jellykit .omnisearch-item:hover,
+    body.theme-jellykit .omnisearch-item.selected {
+      background: #20211E !important;
+    }
+    body.theme-jellykit .omnisearch-footer {
+      background: #141513 !important;
+      border-top: 1px solid #2C2D2A !important;
+      color: #959690 !important;
+    }
+    body.theme-jellykit .empty-state {
+      border: 1.5px dashed #3A3B36 !important;
+      border-radius: 6px !important;
+      background: #141513 !important;
+    }
+
+    /* App Lock Screen in JellyKit */
+    body.theme-jellykit .app-lock-overlay {
+      background: rgba(17, 18, 16, 0.98) !important;
+    }
+    body.theme-jellykit .app-lock-card {
+      background: #181917 !important;
+      border: 1.5px solid #3A3B36 !important;
+      box-shadow: 5px 5px 0px #000000 !important;
+      border-radius: 6px !important;
+    }
+    body.theme-jellykit .keypad-btn {
+      background: #20211E !important;
+      border: 1px solid #383935 !important;
+      color: #F2F1EC !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #000000 !important;
+    }
+    body.theme-jellykit .keypad-btn:hover {
+      border-color: #E5C85B !important;
+      background: #282925 !important;
+    }
+    body.theme-jellykit .keypad-btn:active {
+      background: #E5C85B !important;
+      color: #111210 !important;
+    }
+    body.theme-jellykit .pin-dot {
+      background: #2C2D2A !important;
+    }
+    body.theme-jellykit .pin-dot.filled {
+      background: #E5C85B !important;
+    }
+    body.theme-jellykit .toggle-slider {
+      background: #111210 !important;
+      border-color: #3A3B36 !important;
+    }
+    body.theme-jellykit .toggle-switch input:checked + .toggle-slider {
+      background: #E5C85B !important;
+      border-color: #E5C85B !important;
+    }
+    body.theme-jellykit .toggle-switch input:checked + .toggle-slider::before {
+      background: #111210 !important;
+    }
+    body.theme-jellykit .toast {
+      background: #181917 !important;
+      border: 1.5px solid #3A3B36 !important;
+      box-shadow: 4px 4px 0px #000000 !important;
+      border-radius: 5px !important;
+    }
+    body.theme-jellykit .toast.success { border-color: #78DF9E !important; color: #78DF9E !important; }
+    body.theme-jellykit .toast.error { border-color: #F87171 !important; color: #F87171 !important; }
+    body.theme-jellykit .toast.info { border-color: #E5C85B !important; color: #E5C85B !important; }
+    body.theme-jellykit .alert-strip {
+      background: rgba(229, 200, 91, 0.12) !important;
+      border: 1px solid rgba(229, 200, 91, 0.45) !important;
+      color: #E5C85B !important;
+      border-radius: 5px !important;
+    }
+    body.theme-jellykit .confirm-overlay {
+      background: rgba(8, 9, 8, 0.85) !important;
+    }
+    body.theme-jellykit .benefit-builder-row {
+      background: #141513 !important;
+      border: 1px solid #2F302C !important;
+    }
+    body.theme-jellykit .benefit-remove {
+      background: rgba(248, 113, 113, 0.12) !important;
+      color: #F87171 !important;
+      border: 1px solid rgba(248, 113, 113, 0.35) !important;
+    }
   </style>
 </head>
 <body>
@@ -4725,6 +5644,16 @@
         <path d="M21 22.5L25.5 13.5H27.5L23 22.5H21Z" fill="#FDE047"/>
         <path d="M28.5 4.5C28.5 6.5 29.8 7.8 31.8 7.8C29.8 7.8 28.5 9.1 28.5 11.1C28.5 9.1 27.2 7.8 25.2 7.8C27.2 7.8 28.5 6.5 28.5 4.5Z" fill="#FDE047"/>
       </svg>
+
+      <!-- JellyKit Studio Logo (Obsidian & Butter Yellow) -->
+      <svg class="logo-svg-jellykit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="7" fill="#111210" stroke="#E5C85B" stroke-width="1.5"/>
+        <rect x="5.5" y="9.5" width="25" height="17" rx="2.5" fill="#181917" stroke="#EAE9E2" stroke-width="1.8"/>
+        <rect x="8.5" y="14" width="4.5" height="3.5" rx="0.8" fill="#E5C85B" />
+        <path d="M16 22.5L20.5 13.5H23.5L19 22.5H16Z" fill="#EAE9E2"/>
+        <path d="M21 22.5L25.5 13.5H27.5L23 22.5H21Z" fill="#E5C85B"/>
+        <path d="M28.5 4.5C28.5 6.5 29.8 7.8 31.8 7.8C29.8 7.8 28.5 9.1 28.5 11.1C28.5 9.1 27.2 7.8 25.2 7.8C27.2 7.8 28.5 6.5 28.5 4.5Z" fill="#78DF9E"/>
+      </svg>
     </div>
     <span>RuPay Perks</span>
   </div>
@@ -4748,7 +5677,7 @@
       <kbd class="nav-search-kbd">⌘K</kbd>
     </button>
     <!-- Quick Theme Switcher Pill -->
-    <button type="button" class="nav-theme-btn" id="btn-quick-theme-toggle" title="Switch Theme (Warm Editorial / Midnight Cyber)" aria-label="Switch Theme">
+    <button type="button" class="nav-theme-btn" id="btn-quick-theme-toggle" title="Cycle Theme (Warm Editorial / JellyKit Studio / Midnight Cyber)" aria-label="Switch Theme">
       <span id="nav-theme-icon">📜</span>
       <span class="nav-theme-text" id="nav-theme-label">Editorial</span>
     </button>
@@ -4909,7 +5838,7 @@
       <!-- Theme Switcher Cards -->
       <div style="margin-bottom: 14px;">
         <div style="font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px;">Design Aesthetic</div>
-        <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;">Switch between the warm studio craft design and classic dark mode:</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;">Switch between Warm Editorial, JellyKit Studio, and Midnight Cyber designs:</div>
 
         <div class="theme-picker-grid">
           <!-- Warm Editorial Option -->
@@ -4923,6 +5852,21 @@
                 <span class="theme-active-indicator" id="indicator-editorial">✓</span>
               </div>
               <div class="theme-card-desc">Studio craft, drafting paper grid, terracotta CTA & bold typography</div>
+            </div>
+          </div>
+
+          <!-- JellyKit Studio Option -->
+          <div class="theme-picker-card" id="theme-card-jellykit" data-theme="jellykit">
+            <div class="theme-card-swatch swatch-jellykit">
+              <div class="swatch-jk-top"></div>
+              <div class="swatch-jk-cta"></div>
+            </div>
+            <div class="theme-card-info">
+              <div class="theme-card-title">
+                <span>🟨 JellyKit Studio</span>
+                <span class="theme-active-indicator" id="indicator-jellykit">✓</span>
+              </div>
+              <div class="theme-card-desc">Matte obsidian, butter yellow CTA, cream pills & crisp brutalist borders</div>
             </div>
           </div>
 
@@ -6597,23 +7541,32 @@ function getActiveTheme() {
 }
 
 function applyTheme(theme, notify) {
-  theme = (theme === 'dark') ? 'dark' : 'editorial';
+  if (theme !== 'dark' && theme !== 'jellykit') {
+    theme = 'editorial';
+  }
   const isEditorial = (theme === 'editorial');
-  
+  const isJellyKit = (theme === 'jellykit');
+  const isDark = (theme === 'dark');
+
+  document.documentElement.classList.remove('theme-editorial', 'theme-jellykit');
+  document.body.classList.remove('theme-editorial', 'theme-jellykit');
+
   if (isEditorial) {
     document.documentElement.classList.add('theme-editorial');
     document.body.classList.add('theme-editorial');
     document.documentElement.setAttribute('data-theme', 'editorial');
+  } else if (isJellyKit) {
+    document.documentElement.classList.add('theme-jellykit');
+    document.body.classList.add('theme-jellykit');
+    document.documentElement.setAttribute('data-theme', 'jellykit');
   } else {
-    document.documentElement.classList.remove('theme-editorial');
-    document.body.classList.remove('theme-editorial');
     document.documentElement.setAttribute('data-theme', 'dark');
   }
 
   // Update meta tags for iOS Safari & Android mobile chrome
   const metaThemeColor = document.getElementById('meta-theme-color');
   if (metaThemeColor) {
-    metaThemeColor.setAttribute('content', isEditorial ? '#F7F5EE' : '#0d0d14');
+    metaThemeColor.setAttribute('content', isEditorial ? '#F7F5EE' : (isJellyKit ? '#111210' : '#0d0d14'));
   }
   const metaAppleStatus = document.getElementById('meta-apple-status-bar');
   if (metaAppleStatus) {
@@ -6623,31 +7576,34 @@ function applyTheme(theme, notify) {
   // Update browser tab favicon dynamically
   const favSvg = document.getElementById('favicon-svg');
   if (favSvg) {
-    favSvg.setAttribute('href', isEditorial ? 'favicon-editorial.svg' : 'favicon.svg');
+    favSvg.setAttribute('href', isEditorial ? 'favicon-editorial.svg' : (isJellyKit ? 'favicon-jellykit.svg' : 'favicon.svg'));
   }
 
   // Update navbar quick toggle
   const navThemeLabel = document.getElementById('nav-theme-label');
   const navThemeIcon = document.getElementById('nav-theme-icon');
   if (navThemeLabel) {
-    navThemeLabel.textContent = isEditorial ? 'Editorial' : 'Dark';
+    navThemeLabel.textContent = isEditorial ? 'Editorial' : (isJellyKit ? 'JellyKit' : 'Dark');
   }
   if (navThemeIcon) {
-    navThemeIcon.textContent = isEditorial ? '📜' : '🌙';
+    navThemeIcon.textContent = isEditorial ? '📜' : (isJellyKit ? '🟨' : '🌙');
   }
 
   // Update settings theme cards
   const cardEditorial = document.getElementById('theme-card-editorial');
+  const cardJellyKit = document.getElementById('theme-card-jellykit');
   const cardDark = document.getElementById('theme-card-dark');
-  if (cardEditorial && cardDark) {
-    cardEditorial.classList.toggle('active', isEditorial);
-    cardDark.classList.toggle('active', !isEditorial);
-  }
+  if (cardEditorial) cardEditorial.classList.toggle('active', isEditorial);
+  if (cardJellyKit) cardJellyKit.classList.toggle('active', isJellyKit);
+  if (cardDark) cardDark.classList.toggle('active', isDark);
 
   localStorage.setItem(THEME_STORAGE_KEY, theme);
 
   if (notify && typeof showToast === 'function') {
-    showToast(isEditorial ? 'Applied Warm Editorial (Studio) design' : 'Applied Midnight Cyber (Dark) design', 'success');
+    const label = isEditorial
+      ? 'Applied Warm Editorial (Studio) design'
+      : (isJellyKit ? 'Applied JellyKit Studio (Obsidian) design' : 'Applied Midnight Cyber (Dark) design');
+    showToast(label, 'success');
   }
 }
 
@@ -17651,7 +18607,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (quickThemeBtn) {
     quickThemeBtn.addEventListener('click', () => {
       const current = getActiveTheme();
-      const next = (current === 'editorial') ? 'dark' : 'editorial';
+      const order = ['editorial', 'jellykit', 'dark'];
+      const idx = order.indexOf(current);
+      const next = order[(idx + 1) % order.length];
       applyTheme(next, true);
     });
   }
@@ -17661,6 +18619,15 @@ document.addEventListener('DOMContentLoaded', () => {
     themeCardEditorial.addEventListener('click', () => {
       if (getActiveTheme() !== 'editorial') {
         applyTheme('editorial', true);
+      }
+    });
+  }
+
+  const themeCardJellyKit = document.getElementById('theme-card-jellykit');
+  if (themeCardJellyKit) {
+    themeCardJellyKit.addEventListener('click', () => {
+      if (getActiveTheme() !== 'jellykit') {
+        applyTheme('jellykit', true);
       }
     });
   }
