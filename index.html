@@ -18,10 +18,11 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="icon" type="image/svg+xml" id="favicon-svg" href="favicon-editorial.svg" />
 
-  <!-- Immediate Theme Loader (Zero Flash of Unstyled Theme) -->
+  <!-- Immediate Theme & Pre-Auth Vault Gate (Zero Flash Before Unlock) -->
   <script>
     (function() {
       try {
+        document.documentElement.classList.add('vault-locked');
         var t = localStorage.getItem('rupay_perks_theme') || 'editorial';
         document.documentElement.classList.remove('theme-editorial', 'theme-jellykit');
         if (t === 'editorial') {
@@ -3313,11 +3314,17 @@
     /* ==========================================================
        SECURITY & MASTER PIN VAULT STYLES
        ========================================================== */
+    html.vault-locked body > .navbar,
+    html.vault-locked body > .main-content,
+    html.vault-locked body > .mobile-bottom-nav,
+    html.vault-locked body > .settings-panel {
+      display: none !important;
+    }
     .app-lock-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999999;
-      background: rgba(10, 11, 20, 0.96);
+      background: rgba(10, 11, 20, 0.98);
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
       display: flex;
@@ -3334,12 +3341,12 @@
     }
     .app-lock-card {
       width: 100%;
-      max-width: 330px;
-      background: rgba(19, 23, 41, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 370px;
+      background: rgba(19, 23, 41, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.18);
-      border-radius: 24px;
-      padding: 26px 20px 20px;
+      border-radius: 20px;
+      padding: 28px 24px 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -3360,50 +3367,101 @@
       box-shadow: 0 0 24px rgba(99, 102, 241, 0.25);
     }
     .app-lock-title {
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       color: #fff;
       letter-spacing: -0.2px;
       margin-bottom: 4px;
     }
     .app-lock-subtitle {
-      font-size: 12px;
+      font-size: 12.5px;
       color: #94a3b8;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       min-height: 18px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
-    .pin-dots-container {
+    .vault-pw-form {
+      width: 100%;
       display: flex;
-      gap: 14px;
-      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .vault-pw-input-wrap {
+      position: relative;
+      display: flex;
       align-items: center;
-      margin-bottom: 20px;
-      min-height: 18px;
+      width: 100%;
     }
-    .pin-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid rgba(148, 163, 184, 0.4);
-      background: transparent;
-      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    .vault-pw-input {
+      width: 100%;
+      padding: 11px 42px 11px 14px;
+      font-size: 14px;
+      border-radius: 10px;
+      background: rgba(13, 13, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      outline: none;
       box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .pin-dot.filled {
-      background: #38bdf8;
-      border-color: #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
-      transform: scale(1.15);
+    .vault-pw-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+    }
+    .vault-pw-toggle {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .vault-pw-toggle:hover { color: #f8fafc; }
+    .vault-pw-submit {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      border: none;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .vault-pw-submit:hover { opacity: 0.94; transform: translateY(-1px); }
+    .vault-pw-submit:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .vault-pw-form.shake {
+      animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .vault-reset-panel {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .vault-reset-panel code {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11px;
     }
     .lock-error-msg {
       color: #f87171;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 12px;
-      animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-    .pin-dots-container.shake {
+      margin-bottom: 8px;
+      line-height: 1.4;
       animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
     @keyframes shake {
@@ -3411,31 +3469,6 @@
       20%, 80% { transform: translate3d(2px, 0, 0); }
       30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
       40%, 60% { transform: translate3d(5px, 0, 0); }
-    }
-    .lock-keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      width: 100%;
-      max-width: 250px;
-      margin-bottom: 14px;
-    }
-    .keypad-btn {
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-size: 21px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.12s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      padding: 0;
     }
     .btn-quick-bio {
       display: inline-flex;
@@ -3469,25 +3502,6 @@
       0%, 100% { opacity: 0.85; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.7)); }
     }
-    .keypad-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .keypad-btn:active {
-      background: rgba(99, 102, 241, 0.38);
-      border-color: rgba(99, 102, 241, 0.6);
-      transform: scale(0.92);
-    }
-    .keypad-btn-action {
-      font-size: 13px;
-      background: transparent;
-      border-color: transparent;
-      color: #94a3b8;
-    }
-    .keypad-btn-action:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-    }
     .voucher-code-val.is-masked {
       letter-spacing: 1px;
       font-family: var(--font-mono, monospace);
@@ -3515,49 +3529,32 @@
         align-items: center;
       }
       .app-lock-card {
-        padding: 18px 14px 14px;
-        max-width: 310px;
-        border-radius: 20px;
+        padding: 22px 18px 18px;
+        max-width: 340px;
+        border-radius: 18px;
         margin: auto;
       }
       .lock-shield-icon {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
       }
       .lock-shield-icon svg {
         width: 22px;
         height: 22px;
       }
       .app-lock-title {
-        font-size: 17px;
-        margin-bottom: 2px;
+        font-size: 18px;
+        margin-bottom: 3px;
       }
       .app-lock-subtitle {
-        font-size: 11px;
-        margin-bottom: 12px;
-        line-height: 1.3;
+        font-size: 11.5px;
+        margin-bottom: 14px;
+        line-height: 1.35;
       }
       .btn-quick-bio {
-        padding: 6px 12px;
-        font-size: 11.5px;
+        padding: 7px 13px;
+        font-size: 12px;
         margin-bottom: 12px;
-      }
-      .pin-dots-container {
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-      .pin-dot {
-        width: 12px;
-        height: 12px;
-      }
-      .lock-keypad {
-        gap: 8px;
-        max-width: 230px;
-        margin-bottom: 10px;
-      }
-      .keypad-btn {
-        font-size: 18px;
-        min-height: 44px;
       }
     }
 
@@ -4569,38 +4566,47 @@
 
     /* App Lock Screen in Warm Editorial */
     body.theme-editorial .app-lock-overlay {
-      background: rgba(247, 245, 238, 0.96) !important;
+      background: rgba(247, 245, 238, 0.98) !important;
     }
     body.theme-editorial .app-lock-card {
       background: #FFFFFF !important;
-      border: 1px solid rgba(24, 24, 27, 0.1) !important;
+      border: 1px solid rgba(24, 24, 27, 0.12) !important;
       box-shadow: 0 24px 60px rgba(45, 35, 20, 0.15) !important;
     }
+    body.theme-editorial .lock-shield-icon {
+      background: rgba(194, 84, 45, 0.1) !important;
+      border-color: rgba(194, 84, 45, 0.3) !important;
+      box-shadow: none !important;
+    }
+    body.theme-editorial .lock-shield-icon svg { stroke: #C2542D !important; }
     body.theme-editorial .app-lock-title {
       color: #18181B !important;
     }
     body.theme-editorial .app-lock-subtitle {
       color: #716E68 !important;
     }
-    body.theme-editorial .keypad-btn {
+    body.theme-editorial .vault-pw-input {
       background: #F7F5EE !important;
-      border: 1px solid #E2DDD2 !important;
+      border: 1px solid #DCD6CA !important;
       color: #18181B !important;
-      box-shadow: 0 1px 2px rgba(45, 35, 20, 0.05);
     }
-    body.theme-editorial .keypad-btn:hover {
-      background: #EFECE3 !important;
+    body.theme-editorial .vault-pw-input:focus {
       border-color: #C2542D !important;
+      box-shadow: 0 0 0 3px rgba(194, 84, 45, 0.15) !important;
     }
-    body.theme-editorial .keypad-btn:active {
+    body.theme-editorial .vault-pw-toggle { color: #716E68 !important; }
+    body.theme-editorial .vault-pw-submit {
       background: #C2542D !important;
       color: #FFFFFF !important;
     }
-    body.theme-editorial .pin-dot {
-      background: #E2DDD2 !important;
+    body.theme-editorial .vault-reset-panel {
+      background: #F7F5EE !important;
+      border-color: #E2DDD2 !important;
+      color: #3F3F46 !important;
     }
-    body.theme-editorial .pin-dot.filled {
-      background: #C2542D !important;
+    body.theme-editorial .vault-reset-panel code {
+      background: #EAE5D9 !important;
+      color: #18181B !important;
     }
 
     /* ==============================================================
@@ -5538,7 +5544,7 @@
 
     /* App Lock Screen in JellyKit */
     body.theme-jellykit .app-lock-overlay {
-      background: rgba(17, 18, 16, 0.98) !important;
+      background: #111210 !important;
     }
     body.theme-jellykit .app-lock-card {
       background: #181917 !important;
@@ -5546,26 +5552,58 @@
       box-shadow: 5px 5px 0px #74726A !important;
       border-radius: 6px !important;
     }
-    body.theme-jellykit .keypad-btn {
+    body.theme-jellykit .lock-shield-icon {
       background: #20211E !important;
-      border: 1px solid #8E8C84 !important;
+      border: 1.5px solid #E5C85B !important;
+      box-shadow: 2px 2px 0px #74726A !important;
+      border-radius: 6px !important;
+    }
+    body.theme-jellykit .lock-shield-icon svg { stroke: #E5C85B !important; }
+    body.theme-jellykit .app-lock-title {
       color: #F2F1EC !important;
-      border-radius: 5px !important;
-      box-shadow: 2px 2px 0px #6E6C64 !important;
+      text-transform: uppercase !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.02em !important;
     }
-    body.theme-jellykit .keypad-btn:hover {
+    body.theme-jellykit .app-lock-subtitle { color: #9C9B94 !important; }
+    body.theme-jellykit .vault-pw-input {
+      background: #111210 !important;
+      border: 1px solid #8E8C84 !important;
+      border-radius: 4px !important;
+      color: #F2F1EC !important;
+    }
+    body.theme-jellykit .vault-pw-input:focus {
       border-color: #E5C85B !important;
-      background: #282925 !important;
+      box-shadow: 0 0 0 2px rgba(229, 200, 91, 0.22) !important;
     }
-    body.theme-jellykit .keypad-btn:active {
+    body.theme-jellykit .vault-pw-submit {
       background: #E5C85B !important;
       color: #111210 !important;
+      border: 1.5px solid #EAE9E2 !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #78766E !important;
+      font-weight: 800 !important;
     }
-    body.theme-jellykit .pin-dot {
-      background: #353631 !important;
+    body.theme-jellykit .vault-pw-submit:hover {
+      background: #F0D56E !important;
+      box-shadow: 3px 3px 0px #9B9990 !important;
     }
-    body.theme-jellykit .pin-dot.filled {
-      background: #E5C85B !important;
+    body.theme-jellykit .vault-reset-panel {
+      background: #141513 !important;
+      border: 1px solid #57564F !important;
+      border-radius: 5px !important;
+      color: #EAE9E2 !important;
+    }
+    body.theme-jellykit .vault-reset-panel code {
+      background: #20211E !important;
+      color: #E5C85B !important;
+    }
+    body.theme-jellykit .btn-quick-bio {
+      background: rgba(120, 223, 158, 0.14) !important;
+      border-color: #78DF9E !important;
+      color: #78DF9E !important;
+      border-radius: 5px !important;
+      box-shadow: 2px 2px 0px #5B8C6D !important;
     }
     body.theme-jellykit .toggle-slider {
       background: #111210 !important;
@@ -5610,8 +5648,8 @@
 </head>
 <body>
 
-<!-- ===== APP LOCK SCREEN OVERLAY ===== -->
-<div id="app-lock-screen" class="app-lock-overlay" style="display:none;" role="dialog" aria-modal="true" aria-label="RuPay Perks Vault Lock">
+<!-- ===== APP LOCK SCREEN OVERLAY (FIRST SCREEN GATE) ===== -->
+<div id="app-lock-screen" class="app-lock-overlay" style="display:flex;" role="dialog" aria-modal="true" aria-label="RuPay Perks Vault Lock">
   <div class="app-lock-card">
     <div class="app-lock-logo">
       <div class="lock-shield-icon">
@@ -5621,96 +5659,52 @@
         </svg>
       </div>
     </div>
-    
+
     <div class="app-lock-title">RuPay Perks Vault</div>
-    <div class="app-lock-subtitle" id="lock-screen-subtitle">Enter Master PIN to access your vouchers</div>
-    
+    <div class="app-lock-subtitle" id="lock-screen-subtitle">Checking security status...</div>
+
     <button type="button" id="lock-btn-quick-bio" class="btn-quick-bio" style="display:none;" title="Unlock with Face ID / Touch ID">
       <span class="bio-icon-glow">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 004 11m0 0a8 8 0 00.12 1.378"></path>
         </svg>
       </span>
-      <span id="lock-bio-label">Unlock with Face ID / Touch ID</span>
+      <span id="lock-bio-label">Unlock with Touch ID / Face ID</span>
     </button>
-    
-    <!-- PIN Dots indicator -->
-    <div class="pin-dots-container" id="lock-pin-dots">
-      <span class="pin-dot"></span>
-      <span class="pin-dot"></span>
-      <span class="pin-dot"></span>
-      <span class="pin-dot"></span>
-    </div>
-    
-    <input type="password" id="lock-screen-hidden-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;font-size:16px !important;" />
 
-    <div id="lock-screen-error" class="lock-error-msg" style="display:none;">Incorrect PIN. Try again.</div>
-
-    <!-- Touch Keypad -->
-    <div class="lock-keypad" id="lock-keypad">
-      <button type="button" class="keypad-btn" data-key="1">1</button>
-      <button type="button" class="keypad-btn" data-key="2">2</button>
-      <button type="button" class="keypad-btn" data-key="3">3</button>
-      <button type="button" class="keypad-btn" data-key="4">4</button>
-      <button type="button" class="keypad-btn" data-key="5">5</button>
-      <button type="button" class="keypad-btn" data-key="6">6</button>
-      <button type="button" class="keypad-btn" data-key="7">7</button>
-      <button type="button" class="keypad-btn" data-key="8">8</button>
-      <button type="button" class="keypad-btn" data-key="9">9</button>
-      <button type="button" class="keypad-btn keypad-btn-action" id="lock-btn-bio" title="Touch ID / Face ID" style="visibility:hidden;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 004 11m0 0a8 8 0 00.12 1.378"></path>
-        </svg>
-      </button>
-      <button type="button" class="keypad-btn" data-key="0">0</button>
-      <button type="button" class="keypad-btn keypad-btn-action" id="lock-btn-backspace" title="Delete">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
-          <line x1="18" y1="9" x2="12" y2="15"></line>
-          <line x1="12" y1="9" x2="18" y2="15"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div style="margin-top:4px;">
-      <button type="button" id="btn-lock-forgot-pin" style="background:none;border:none;color:#64748b;font-size:11px;cursor:pointer;padding:4px 8px;">Forgot PIN?</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== MODAL: SETUP MASTER PIN ===== -->
-<div class="modal-backdrop" id="modal-setup-pin" style="z-index:9999999;">
-  <div class="modal" role="dialog" aria-modal="true" style="max-width: 340px; text-align: center;">
-    <div class="modal-header" style="justify-content:center;position:relative;">
-      <div class="modal-title" id="pin-modal-title">🔐 Set Master PIN</div>
-      <button class="modal-close" data-close="modal-setup-pin" style="position:absolute;right:14px;top:14px;">✕</button>
-    </div>
-    <div class="modal-body" style="padding:16px 16px 8px;">
-      <div id="pin-modal-instructions" style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.4;">
-        Choose a 4-digit Master PIN to protect your vouchers and cards.
+    <form id="vault-login-form" class="vault-pw-form" autocomplete="on">
+      <div class="vault-pw-input-wrap">
+        <input
+          type="password"
+          id="vault-password-input"
+          class="vault-pw-input"
+          placeholder="Enter access password..."
+          autocomplete="current-password"
+          required
+        />
+        <button type="button" id="btn-toggle-vault-pw" class="vault-pw-toggle" title="Show / Hide Password" aria-label="Show or hide password">👁️</button>
       </div>
-      <div class="pin-dots-container" id="setup-pin-dots">
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-      </div>
-      <input type="password" id="setup-pin-hidden-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;" />
-      <div id="setup-pin-error" class="lock-error-msg" style="display:none;"></div>
-      <div class="lock-keypad" id="setup-pin-keypad" style="margin: 0 auto 10px;">
-        <button type="button" class="keypad-btn" data-skey="1">1</button>
-        <button type="button" class="keypad-btn" data-skey="2">2</button>
-        <button type="button" class="keypad-btn" data-skey="3">3</button>
-        <button type="button" class="keypad-btn" data-skey="4">4</button>
-        <button type="button" class="keypad-btn" data-skey="5">5</button>
-        <button type="button" class="keypad-btn" data-skey="6">6</button>
-        <button type="button" class="keypad-btn" data-skey="7">7</button>
-        <button type="button" class="keypad-btn" data-skey="8">8</button>
-        <button type="button" class="keypad-btn" data-skey="9">9</button>
-        <button type="button" class="keypad-btn keypad-btn-action" id="setup-btn-clear" style="font-size:11px;font-weight:600;">Clear</button>
-        <button type="button" class="keypad-btn" data-skey="0">0</button>
-        <button type="button" class="keypad-btn keypad-btn-action" id="setup-btn-backspace">⌫</button>
-      </div>
+      <div id="lock-screen-error" class="lock-error-msg" style="display:none;"></div>
+      <button type="submit" id="btn-vault-unlock" class="vault-pw-submit">🔓 Unlock Vault</button>
+    </form>
+
+    <div id="vault-unconfigured-help" class="vault-reset-panel" style="display:none;">
+      <strong>⚙️ Password Setup Required (One-Time):</strong><br/>
+      1. Open <strong>Vercel Dashboard → Project → Settings → Environment Variables</strong>.<br/>
+      2. Add key <code>SITE_PASSWORD</code> with your chosen password.<br/>
+      3. Click <strong>Redeploy</strong> (Deployments → ⋮ → Redeploy).
+    </div>
+
+    <div style="margin-top:6px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;">
+      <button type="button" id="btn-lock-forgot-pw" style="background:none;border:none;color:#64748b;font-size:11.5px;cursor:pointer;padding:4px 8px;text-decoration:underline;">Forgot or Reset Password?</button>
+    </div>
+
+    <div id="vault-reset-help" class="vault-reset-panel" style="display:none;">
+      <strong>🔑 How to Set / Reset Password:</strong><br/>
+      1. Go to <strong>Vercel Dashboard → Project → Settings → Environment Variables</strong>.<br/>
+      2. Edit (or add) <code>SITE_PASSWORD</code> and save.<br/>
+      3. Trigger a <strong>Redeploy</strong>.<br/>
+      <span style="opacity:0.85;">Your cards &amp; vouchers stay safely intact in Vercel Blob, and all previous sessions are automatically signed out.</span>
     </div>
   </div>
 </div>
@@ -5842,17 +5836,16 @@
     <div class="settings-section" id="section-app-security">
       <div class="settings-section-title">
         <span>🔒 Security & App Lock</span>
-        <span class="badge" id="security-lock-status-badge" style="font-size:10px;text-transform:none;background:rgba(100,116,139,0.2);color:#94a3b8;">No PIN Set</span>
+        <span class="badge" id="security-lock-status-badge" style="font-size:10px;text-transform:none;background:rgba(16,185,129,0.18);color:#34d399;">Vercel Auth Active 🔒</span>
       </div>
 
       <div style="background:var(--card-surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:10px;">
-        <div style="font-size:12px;color:var(--text-secondary);line-height:1.4;margin-bottom:8px;">
-          Protect your vouchers with a Master PIN and Biometrics (Face ID / Touch ID).
+        <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.45;margin-bottom:8px;">
+          Access is gated on the first screen using <code style="font-size:11px;">SITE_PASSWORD</code> in <strong>Vercel Dashboard → Settings → Environment Variables</strong>. Updating it &amp; redeploying resets the password without touching your data.
         </div>
-        <div id="sec-pin-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-xs" id="btn-sec-setup-pin" style="padding:6px 12px;font-size:11px;">🔐 Set Master PIN</button>
-          <button type="button" class="btn btn-secondary btn-xs" id="btn-sec-change-pin" style="padding:6px 10px;font-size:11px;display:none;">🔑 Change PIN</button>
-          <button type="button" class="btn btn-danger btn-xs" id="btn-sec-remove-pin" style="padding:6px 10px;font-size:11px;display:none;">✕ Disable PIN</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-sec-lock-now" style="padding:6px 10px;font-size:11px;">🔒 Lock Now</button>
+          <button type="button" class="btn btn-danger btn-xs" id="btn-sec-signout-device" style="padding:6px 10px;font-size:11px;">Sign Out Device</button>
         </div>
       </div>
 
@@ -5860,7 +5853,7 @@
       <div id="sec-bio-row" style="display:flex;align-items:center;justify-content:space-between;padding:6px 0 8px;border-bottom:1px solid var(--border);">
         <div>
           <div style="font-size:12px;color:var(--text-primary);font-weight:500;">Touch ID / Face ID Unlock</div>
-          <div style="font-size:10px;color:var(--text-secondary);">Instant biometric unlock without typing PIN</div>
+          <div style="font-size:10px;color:var(--text-secondary);">Quick biometric unlock on this verified device</div>
         </div>
         <label class="toggle-switch">
           <input type="checkbox" id="setting-sec-biometrics" />
@@ -8171,56 +8164,49 @@ function buildSeedData() {
 
 
 /* ==============================================================
-   SECTION 1c: APP SECURITY, MASTER PIN & BIOMETRICS VAULT
+   SECTION 1c: APP SECURITY, SITE PASSWORD GATE & BIOMETRICS VAULT
    ============================================================== */
 
 const SECURITY_STORAGE_KEYS = {
-  PIN_SALT: 'rupay_sec_salt',
-  PIN_HASH: 'rupay_sec_pin_hash',
-  PIN_LEN: 'rupay_sec_pin_len',
+  VAULT_TOKEN_SESSION: 'rupay_vault_token',
+  VAULT_TOKEN_DEVICE: 'rupay_vault_device_token',
   AUTOLOCK_TIMEOUT: 'rupay_sec_autolock_mins', // 0 = immediate, 1, 5, 15, -1 = never
   BIOMETRICS_ENABLED: 'rupay_sec_bio_enabled',
   MASK_VOUCHERS: 'rupay_sec_mask_vouchers',
   LAST_ACTIVE: 'rupay_sec_last_active'
 };
 
-let isAppLocked = false;
-let enteredLockPin = '';
-let setupPinStep = 1;
-let setupFirstPin = '';
-let setupCurrentPin = '';
-let isVerifyingCurrentPinForChange = false;
-let isVerifyingCurrentPinForDisable = false;
+let isAppLocked = true;
+let isVaultPasswordConfigured = true;
+let hasBootstrappedApp = false;
 
-function bufToHex(buffer) {
-  return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+function getActiveVaultToken() {
+  return sessionStorage.getItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_SESSION) || '';
 }
 
-function generateSecSalt() {
-  const arr = new Uint8Array(16);
-  window.crypto.getRandomValues(arr);
-  return bufToHex(arr.buffer);
+function getDeviceBiometricToken() {
+  return localStorage.getItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_DEVICE) || '';
 }
 
-async function hashMasterPin(pin, saltHex) {
-  const enc = new TextEncoder();
-  const data = enc.encode(saltHex + ':' + pin);
-  const hashBuf = await window.crypto.subtle.digest('SHA-256', data);
-  return bufToHex(hashBuf);
+function getVaultAuthHeaders() {
+  const tok = getActiveVaultToken();
+  return tok ? { 'x-vault-token': tok } : {};
 }
 
-function isMasterPinSet() {
-  return !!(localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_HASH) && localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_SALT));
-}
-
-function getMasterPinLength() {
-  const cloudLen = sessionStorage.getItem('rupay_cloud_pin_len');
-  if (cloudLen) {
-    const parsed = parseInt(cloudLen, 10);
-    if (parsed >= 4 && parsed <= 8) return parsed;
+function clearVaultSessionTokens({ clearDeviceToken = false } = {}) {
+  sessionStorage.removeItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_SESSION);
+  sessionStorage.removeItem('rupay_sec_unlocked');
+  sessionStorage.removeItem(SECURITY_STORAGE_KEYS.LAST_ACTIVE);
+  if (clearDeviceToken) {
+    localStorage.removeItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_DEVICE);
   }
-  const len = parseInt(localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_LEN) || '4', 10);
-  return (len >= 4 && len <= 8) ? len : 4;
+}
+
+function cleanupLegacyPinStorage() {
+  try {
+    ['rupay_sec_salt', 'rupay_sec_pin_hash', 'rupay_sec_pin_len'].forEach(k => localStorage.removeItem(k));
+    ['rupay_cloud_pin_salt', 'rupay_cloud_pin_len'].forEach(k => sessionStorage.removeItem(k));
+  } catch (_) {}
 }
 
 function getAutoLockTimeout() {
@@ -8292,197 +8278,175 @@ function toggleRevealCode(btn, fullCode) {
   }
 }
 
+function showVaultLockError(msg) {
+  const err = document.getElementById('lock-screen-error');
+  const form = document.getElementById('vault-login-form');
+  if (err) {
+    err.textContent = msg;
+    err.style.color = '#f87171';
+    err.style.display = 'block';
+  }
+  if (form) {
+    form.classList.remove('shake');
+    void form.offsetWidth;
+    form.classList.add('shake');
+    setTimeout(() => form.classList.remove('shake'), 400);
+  }
+}
+
+function updateVaultLockControls() {
+  const hasBio = isBiometricsEnabled() && !!getDeviceBiometricToken() && isVaultPasswordConfigured;
+  const quickBioBtn = document.getElementById('lock-btn-quick-bio');
+  if (quickBioBtn) {
+    quickBioBtn.style.display = hasBio ? 'inline-flex' : 'none';
+  }
+  const unconfigBox = document.getElementById('vault-unconfigured-help');
+  if (unconfigBox) {
+    unconfigBox.style.display = isVaultPasswordConfigured ? 'none' : 'block';
+  }
+  const form = document.getElementById('vault-login-form');
+  if (form) {
+    form.style.display = isVaultPasswordConfigured ? 'flex' : 'none';
+  }
+}
+
 function lockApp(reason) {
-  const hasCloudSalt = !!sessionStorage.getItem('rupay_cloud_pin_salt');
-  if (!isMasterPinSet() && !hasCloudSalt) return;
   isAppLocked = true;
-  sessionStorage.removeItem('rupay_sec_unlocked');
-  enteredLockPin = '';
-  
+  document.documentElement.classList.add('vault-locked');
+  clearVaultSessionTokens({ clearDeviceToken: reason === 'session_expired' || reason === 'signout' });
+
+  const settingsPanel = document.getElementById('settings-panel');
+  if (settingsPanel) settingsPanel.classList.remove('open');
+
   const overlay = document.getElementById('app-lock-screen');
   if (overlay) {
     overlay.style.display = 'flex';
-    updateLockDots(0);
-    const err = document.getElementById('lock-screen-error');
-    if (err) err.style.display = 'none';
-    const sub = document.getElementById('lock-screen-subtitle');
-    if (sub) {
-      sub.textContent = (reason === 'cloud_pin_required' || !isMasterPinSet())
-        ? 'Enter Master PIN to unlock your vault on this device'
-        : 'Enter Master PIN to access your vouchers';
+  }
+
+  const err = document.getElementById('lock-screen-error');
+  if (err) err.style.display = 'none';
+
+  const pwInput = document.getElementById('vault-password-input');
+  if (pwInput) {
+    pwInput.value = '';
+    pwInput.type = 'password';
+  }
+
+  const sub = document.getElementById('lock-screen-subtitle');
+  if (sub) {
+    if (!isVaultPasswordConfigured) {
+      sub.textContent = 'Set SITE_PASSWORD in Vercel Environment Variables to enable vault access.';
+    } else if (reason === 'session_expired') {
+      sub.textContent = 'Password updated or session expired. Enter your current password.';
+    } else if (reason === 'signout') {
+      sub.textContent = 'Signed out on this device. Enter password to unlock.';
+    } else if (reason === 'inactivity' || reason === 'tab_switched' || reason === 'tab_resumed') {
+      sub.textContent = 'Vault auto-locked for security. Verify to resume.';
+    } else {
+      sub.textContent = 'Enter your site access password to unlock';
     }
-    
+  }
+
+  updateVaultLockControls();
+
+  const canPromptBio = isBiometricsEnabled() && !!getDeviceBiometricToken() && isVaultPasswordConfigured;
+  if (canPromptBio && reason !== 'user_clicked' && reason !== 'user_cancelled_bio' && reason !== 'session_expired' && reason !== 'signout') {
+    setTimeout(() => { tryBiometricUnlock(); }, 250);
+  } else if (pwInput && isVaultPasswordConfigured) {
     const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    const hiddenInp = document.getElementById('lock-screen-hidden-input');
-    if (hiddenInp) {
-      hiddenInp.value = '';
-      if (!isTouch) {
-        setTimeout(() => hiddenInp.focus(), 50);
-      }
-    }
-  }
-
-  const quickBioBtn = document.getElementById('lock-btn-quick-bio');
-  if (quickBioBtn) {
-    quickBioBtn.style.display = isBiometricsEnabled() ? 'inline-flex' : 'none';
-  }
-
-  const bioBtn = document.getElementById('lock-btn-bio');
-  if (bioBtn) {
-    bioBtn.style.visibility = isBiometricsEnabled() ? 'visible' : 'hidden';
-  }
-
-  if (isBiometricsEnabled() && reason !== 'user_cancelled_bio') {
-    setTimeout(() => {
-      tryBiometricUnlock();
-    }, 250);
+    if (!isTouch) setTimeout(() => pwInput.focus(), 60);
   }
 }
 
-function unlockApp() {
+function unlockApp(token, options = {}) {
+  const { fromBiometrics = false, quiet = false } = options;
+  if (token) {
+    sessionStorage.setItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_SESSION, token);
+    if (isBiometricsEnabled()) {
+      localStorage.setItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_DEVICE, token);
+    }
+  }
   isAppLocked = false;
   sessionStorage.setItem('rupay_sec_unlocked', 'true');
   sessionStorage.setItem(SECURITY_STORAGE_KEYS.LAST_ACTIVE, String(Date.now()));
-  enteredLockPin = '';
-  
-  const hiddenInp = document.getElementById('lock-screen-hidden-input');
-  if (hiddenInp) {
-    hiddenInp.value = '';
-    hiddenInp.blur();
+  document.documentElement.classList.remove('vault-locked');
+
+  const pwInput = document.getElementById('vault-password-input');
+  if (pwInput) {
+    pwInput.value = '';
+    pwInput.blur();
   }
-  
+
   const overlay = document.getElementById('app-lock-screen');
-  if (overlay) {
-    overlay.style.display = 'none';
-  }
+  if (overlay) overlay.style.display = 'none';
+
+  bootstrapAppAfterAuth();
   updateSecuritySettingsUI();
-  showToast('Vault unlocked', 'success');
-}
-
-function updateLockDots(count) {
-  const dots = document.querySelectorAll('#lock-pin-dots .pin-dot');
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle('filled', idx < count);
-  });
-}
-
-async function handleLockKeyInput(key) {
-  if (!isAppLocked) return;
-  const expectedLen = getMasterPinLength();
-  
-  if (key === 'backspace') {
-    if (enteredLockPin.length > 0) {
-      enteredLockPin = enteredLockPin.slice(0, -1);
-      updateLockDots(enteredLockPin.length);
-    }
-    return;
+  if (!quiet) {
+    showToast(fromBiometrics ? 'Vault unlocked with biometrics' : 'Vault unlocked', 'success');
   }
-  
-  if (/^[0-9]$/.test(key)) {
-    if (enteredLockPin.length < expectedLen) {
-      enteredLockPin += key;
-      updateLockDots(enteredLockPin.length);
-      
-      if (enteredLockPin.length === expectedLen) {
-        const salt = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_SALT);
-        const storedHash = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_HASH);
-        const cloudSalt = sessionStorage.getItem('rupay_cloud_pin_salt');
-        const activeSalt = salt || cloudSalt;
+}
 
-        if (!activeSalt) {
-          unlockApp();
-          return;
-        }
+async function loginWithSitePassword(password) {
+  const btn = document.getElementById('btn-vault-unlock');
+  const err = document.getElementById('lock-screen-error');
+  if (err) err.style.display = 'none';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Verifying...';
+  }
 
-        const enteredHash = await hashMasterPin(enteredLockPin, activeSalt);
+  try {
+    const res = await fetch('/api/db?action=login&t=' + Date.now(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ password })
+    });
+    const json = await res.json().catch(() => ({}));
 
-        // Case A: Local PIN already set on this device
-        if (storedHash && enteredHash === storedHash) {
-          unlockApp();
-          return;
-        }
+    if (res.status === 503 || json.passwordConfigured === false) {
+      isVaultPasswordConfigured = false;
+      updateVaultLockControls();
+      showVaultLockError('SITE_PASSWORD is not configured in Vercel yet.');
+      return false;
+    }
 
-        // Case B: Brand new device verifying against cloud vault
-        if (!storedHash && cloudSalt) {
-          const dotsBox = document.getElementById('lock-pin-dots');
-          const err = document.getElementById('lock-screen-error');
-          if (err) {
-            err.textContent = 'Verifying PIN with cloud vault...';
-            err.style.color = '#38bdf8';
-            err.style.display = 'block';
-          }
-
-          try {
-            const headers = { 'x-pin-hash': enteredHash };
-            const token = getVercelBlobToken();
-            if (token) headers['Authorization'] = 'Bearer ' + token;
-
-            const res = await fetch('/api/db?t=' + Date.now(), { method: 'GET', headers, cache: 'no-store' });
-            if (res.ok) {
-              const json = await res.json();
-              if (json.data) {
-                // PIN is valid! Save credentials locally
-                const cloudPinLen = parseInt(sessionStorage.getItem('rupay_cloud_pin_len') || '4', 10);
-                localStorage.setItem(SECURITY_STORAGE_KEYS.PIN_HASH, enteredHash);
-                localStorage.setItem(SECURITY_STORAGE_KEYS.PIN_SALT, cloudSalt);
-                localStorage.setItem(SECURITY_STORAGE_KEYS.PIN_LEN, String(cloudPinLen));
-                sessionStorage.removeItem('rupay_cloud_pin_salt');
-                sessionStorage.removeItem('rupay_cloud_pin_len');
-
-                const merged = mergeDatasets(json.data, DB);
-                DB = merged;
-                healUsages({ silent: true, skipSave: true });
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch (_) {}
-
-                unlockApp();
-                renderAll();
-                showToast('Vault unlocked & synced on this device!', 'success');
-
-                // Offer biometrics setup on this device if supported
-                if (window.PublicKeyCredential && !isBiometricsEnabled()) {
-                  setTimeout(async () => {
-                    if (confirm('Enable Touch ID / Face ID on this device for quick unlock?')) {
-                      await registerBiometrics();
-                    }
-                  }, 600);
-                }
-                return;
-              }
-            }
-          } catch (fetchErr) {
-            console.error('Cloud PIN check error:', fetchErr);
-          }
-        }
-
-        // Failed attempt
-        const dotsBox = document.getElementById('lock-pin-dots');
-        const err = document.getElementById('lock-screen-error');
-        if (err) {
-          err.textContent = 'Incorrect PIN. Try again.';
-          err.style.color = '#f87171';
-          err.style.display = 'block';
-        }
-        if (dotsBox) {
-          dotsBox.classList.add('shake');
-          setTimeout(() => {
-            dotsBox.classList.remove('shake');
-            enteredLockPin = '';
-            updateLockDots(0);
-            const hiddenInp = document.getElementById('lock-screen-hidden-input');
-            if (hiddenInp) hiddenInp.value = '';
-          }, 500);
-        }
+    if (!res.ok || !json.authenticated || !json.token) {
+      showVaultLockError(json.error || 'Incorrect password. Please try again.');
+      const pwInput = document.getElementById('vault-password-input');
+      if (pwInput) {
+        pwInput.value = '';
+        pwInput.focus();
       }
+      return false;
+    }
+
+    isVaultPasswordConfigured = true;
+    unlockApp(json.token, { quiet: false });
+    return true;
+  } catch (netErr) {
+    if (window.location.protocol === 'file:') {
+      unlockApp('local-file-mode', { quiet: false });
+      return true;
+    }
+    showVaultLockError('Cannot reach verification server. Check your connection and try again.');
+    return false;
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔓 Unlock Vault';
     }
   }
 }
 
 async function tryBiometricUnlock() {
-  if (!isBiometricsEnabled() || !window.PublicKeyCredential) return false;
+  const deviceToken = getDeviceBiometricToken();
+  if (!isBiometricsEnabled() || !deviceToken || !window.PublicKeyCredential) return false;
   try {
     const challenge = new Uint8Array(32);
     window.crypto.getRandomValues(challenge);
-    
+
     const getOptions = {
       challenge,
       userVerification: 'required',
@@ -8500,18 +8464,44 @@ async function tryBiometricUnlock() {
       } catch (_) {}
     }
 
-    const assertion = await navigator.credentials.get({
-      publicKey: getOptions
-    });
-    if (assertion) {
-      unlockApp();
+    const assertion = await navigator.credentials.get({ publicKey: getOptions });
+    if (!assertion) return false;
+
+    // Verify with server that the stored device token is still valid (i.e. SITE_PASSWORD wasn't reset)
+    try {
+      const res = await fetch('/api/db?action=auth-status&t=' + Date.now(), {
+        method: 'GET',
+        headers: { 'x-vault-token': deviceToken },
+        cache: 'no-store'
+      });
+      const statusJson = await res.json().catch(() => ({}));
+      if (statusJson.passwordConfigured === false) {
+        isVaultPasswordConfigured = false;
+        clearVaultSessionTokens({ clearDeviceToken: true });
+        lockApp('session_expired');
+        return false;
+      }
+      if (!statusJson.authenticated) {
+        clearVaultSessionTokens({ clearDeviceToken: true });
+        updateVaultLockControls();
+        showVaultLockError('Password was changed or session expired. Enter your new password.');
+        return false;
+      }
+      unlockApp(deviceToken, { fromBiometrics: true });
       return true;
+    } catch (netErr) {
+      // Allow offline biometric unlock only when device has genuinely no connectivity
+      if (!navigator.onLine || window.location.protocol === 'file:') {
+        unlockApp(deviceToken, { fromBiometrics: true });
+        return true;
+      }
+      showVaultLockError('Unable to verify session online. Enter password or check network.');
+      return false;
     }
   } catch (err) {
     console.log('Biometric unlock cancelled or skipped', err);
     return false;
   }
-  return false;
 }
 
 async function registerBiometrics() {
@@ -8556,7 +8546,11 @@ async function registerBiometrics() {
       if (credential.rawId) {
         localStorage.setItem('rupay_sec_cred_id', bufToBase64(credential.rawId));
       }
-      showToast('Touch ID / Face ID enabled successfully!', 'success');
+      const activeTok = getActiveVaultToken();
+      if (activeTok) {
+        localStorage.setItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_DEVICE, activeTok);
+      }
+      showToast('Touch ID / Face ID enabled for this device!', 'success');
       updateSecuritySettingsUI();
       return true;
     }
@@ -8568,200 +8562,32 @@ async function registerBiometrics() {
   return false;
 }
 
-function updateSetupPinDots(count) {
-  const dots = document.querySelectorAll('#setup-pin-dots .pin-dot');
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle('filled', idx < count);
-  });
-}
-
-function openPinSetupModal(mode) {
-  setupCurrentPin = '';
-  setupFirstPin = '';
-  const modal = document.getElementById('modal-setup-pin');
-  const title = document.getElementById('pin-modal-title');
-  const instr = document.getElementById('pin-modal-instructions');
-  const err = document.getElementById('setup-pin-error');
-  if (err) err.style.display = 'none';
-
-  if (mode === 'change') {
-    isVerifyingCurrentPinForChange = true;
-    isVerifyingCurrentPinForDisable = false;
-    setupPinStep = 0; // verify old PIN
-    if (title) title.textContent = '🔑 Verify Current PIN';
-    if (instr) instr.textContent = 'Enter your current Master PIN to continue.';
-  } else if (mode === 'disable') {
-    isVerifyingCurrentPinForChange = false;
-    isVerifyingCurrentPinForDisable = true;
-    setupPinStep = 0;
-    if (title) title.textContent = '✕ Disable App Lock';
-    if (instr) instr.textContent = 'Enter your current Master PIN to turn off app lock.';
-  } else {
-    isVerifyingCurrentPinForChange = false;
-    isVerifyingCurrentPinForDisable = false;
-    setupPinStep = 1;
-    if (title) title.textContent = '🔐 Set Master PIN';
-    if (instr) instr.textContent = 'Choose a 4-digit Master PIN to protect your vouchers.';
-  }
-
-  updateSetupPinDots(0);
-  if (modal) modal.classList.add('open');
-
-  const hiddenInp = document.getElementById('setup-pin-hidden-input');
-  if (hiddenInp) {
-    hiddenInp.value = '';
-    setTimeout(() => hiddenInp.focus(), 50);
-  }
-}
-
-async function handleSetupPinKeyInput(key) {
-  const instr = document.getElementById('pin-modal-instructions');
-  const err = document.getElementById('setup-pin-error');
-  const title = document.getElementById('pin-modal-title');
-  if (err) err.style.display = 'none';
-
-  if (key === 'clear') {
-    setupCurrentPin = '';
-    updateSetupPinDots(0);
-    return;
-  }
-
-  if (key === 'backspace') {
-    if (setupCurrentPin.length > 0) {
-      setupCurrentPin = setupCurrentPin.slice(0, -1);
-      updateSetupPinDots(setupCurrentPin.length);
-    }
-    return;
-  }
-
-  if (/^[0-9]$/.test(key)) {
-    if (setupCurrentPin.length < 4) {
-      setupCurrentPin += key;
-      updateSetupPinDots(setupCurrentPin.length);
-
-      if (setupCurrentPin.length === 4) {
-        if (setupPinStep === 0) {
-          // Verifying old pin
-          const salt = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_SALT);
-          const storedHash = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_HASH);
-          const enteredHash = await hashMasterPin(setupCurrentPin, salt);
-          if (enteredHash === storedHash) {
-            setupCurrentPin = '';
-            updateSetupPinDots(0);
-            if (isVerifyingCurrentPinForDisable) {
-              // Disable PIN
-              localStorage.removeItem(SECURITY_STORAGE_KEYS.PIN_HASH);
-              localStorage.removeItem(SECURITY_STORAGE_KEYS.PIN_SALT);
-              localStorage.removeItem(SECURITY_STORAGE_KEYS.PIN_LEN);
-              localStorage.removeItem(SECURITY_STORAGE_KEYS.BIOMETRICS_ENABLED);
-              sessionStorage.removeItem('rupay_sec_unlocked');
-              closeModal('modal-setup-pin');
-              showToast('Master PIN disabled', 'info');
-              updateSecuritySettingsUI();
-              pushToVercelBlob({ silent: true });
-            } else {
-              // Proceed to choose new PIN
-              setupPinStep = 1;
-              if (title) title.textContent = '🔐 Choose New PIN';
-              if (instr) instr.textContent = 'Enter a new 4-digit Master PIN.';
-            }
-          } else {
-            showSetupError('Incorrect current PIN');
-          }
-        } else if (setupPinStep === 1) {
-          setupFirstPin = setupCurrentPin;
-          setupCurrentPin = '';
-          setupPinStep = 2;
-          if (title) title.textContent = '🔐 Confirm New PIN';
-          if (instr) instr.textContent = 'Re-enter your 4-digit PIN to confirm.';
-          updateSetupPinDots(0);
-        } else if (setupPinStep === 2) {
-          if (setupCurrentPin === setupFirstPin) {
-            // Save PIN
-            const salt = generateSecSalt();
-            const hash = await hashMasterPin(setupFirstPin, salt);
-            localStorage.setItem(SECURITY_STORAGE_KEYS.PIN_SALT, salt);
-            localStorage.setItem(SECURITY_STORAGE_KEYS.PIN_HASH, hash);
-            localStorage.setItem(SECURITY_STORAGE_KEYS.PIN_LEN, String(setupFirstPin.length));
-            sessionStorage.setItem('rupay_sec_unlocked', 'true');
-            sessionStorage.setItem(SECURITY_STORAGE_KEYS.LAST_ACTIVE, String(Date.now()));
-            closeModal('modal-setup-pin');
-            showToast('Master PIN set successfully!', 'success');
-            updateSecuritySettingsUI();
-            pushToVercelBlob({ silent: true });
-
-            // Ask if biometrics is available
-            if (window.PublicKeyCredential && typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function') {
-              window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(avail => {
-                if (avail && !isBiometricsEnabled()) {
-                  if (confirm('Master PIN set! Would you like to enable Touch ID / Face ID for faster unlocking?')) {
-                    registerBiometrics();
-                  }
-                }
-              }).catch(() => {});
-            }
-          } else {
-            showSetupError('PINs do not match. Starting over...');
-            setTimeout(() => {
-              setupPinStep = 1;
-              setupFirstPin = '';
-              setupCurrentPin = '';
-              if (title) title.textContent = '🔐 Set Master PIN';
-              if (instr) instr.textContent = 'Choose a 4-digit Master PIN.';
-              updateSetupPinDots(0);
-            }, 800);
-          }
-        }
-      }
-    }
-  }
-}
-
-function showSetupError(msg) {
-  const err = document.getElementById('setup-pin-error');
-  const dotsBox = document.getElementById('setup-pin-dots');
-  if (err) {
-    err.textContent = msg;
-    err.style.display = 'block';
-  }
-  if (dotsBox) {
-    dotsBox.classList.add('shake');
-    setTimeout(() => {
-      dotsBox.classList.remove('shake');
-      setupCurrentPin = '';
-      updateSetupPinDots(0);
-    }, 500);
-  }
-}
-
 function updateSecuritySettingsUI() {
-  const hasPin = isMasterPinSet();
   const statusBadge = document.getElementById('security-lock-status-badge');
-  const btnSetup = document.getElementById('btn-sec-setup-pin');
-  const btnChange = document.getElementById('btn-sec-change-pin');
-  const btnRemove = document.getElementById('btn-sec-remove-pin');
-  const bioRow = document.getElementById('sec-bio-row');
   const bioToggle = document.getElementById('setting-sec-biometrics');
   const autolockSel = document.getElementById('setting-sec-autolock');
   const maskToggle = document.getElementById('setting-sec-mask-vouchers');
   const navLockBtn = document.getElementById('btn-app-lock');
 
   if (statusBadge) {
-    if (hasPin) {
-      statusBadge.textContent = 'Protected 🔒';
+    if (window.location.protocol === 'file:') {
+      statusBadge.textContent = 'Local File Mode';
+      statusBadge.style.background = 'rgba(245,158,11,0.18)';
+      statusBadge.style.color = '#fbbf24';
+    } else if (isVaultPasswordConfigured) {
+      statusBadge.textContent = 'Vercel Auth Active 🔒';
       statusBadge.style.background = 'rgba(16,185,129,0.18)';
       statusBadge.style.color = '#34d399';
     } else {
-      statusBadge.textContent = 'No PIN Set';
-      statusBadge.style.background = 'rgba(100,116,139,0.2)';
-      statusBadge.style.color = '#94a3b8';
+      statusBadge.textContent = 'Not Configured';
+      statusBadge.style.background = 'rgba(239,68,68,0.18)';
+      statusBadge.style.color = '#f87171';
     }
   }
 
-  if (btnSetup) btnSetup.style.display = hasPin ? 'none' : 'inline-block';
-  if (btnChange) btnChange.style.display = hasPin ? 'inline-block' : 'none';
-  if (btnRemove) btnRemove.style.display = hasPin ? 'inline-block' : 'none';
-  if (navLockBtn) navLockBtn.style.display = hasPin ? 'inline-flex' : 'none';
+  if (navLockBtn) {
+    navLockBtn.style.display = (window.location.protocol !== 'file:' && !isAppLocked) ? 'inline-flex' : 'none';
+  }
 
   if (bioToggle) bioToggle.checked = isBiometricsEnabled();
   if (autolockSel) autolockSel.value = String(getAutoLockTimeout());
@@ -8779,7 +8605,7 @@ function initSecurityAutoLock() {
   });
 
   setInterval(() => {
-    if (!isMasterPinSet() || isAppLocked) return;
+    if (isAppLocked || window.location.protocol === 'file:') return;
     const timeoutMins = getAutoLockTimeout();
     if (timeoutMins <= 0) return;
     const last = parseInt(sessionStorage.getItem(SECURITY_STORAGE_KEYS.LAST_ACTIVE) || '0', 10);
@@ -8790,7 +8616,7 @@ function initSecurityAutoLock() {
 
   let hiddenAt = 0;
   document.addEventListener('visibilitychange', () => {
-    if (!isMasterPinSet()) return;
+    if (window.location.protocol === 'file:') return;
     if (document.hidden) {
       hiddenAt = Date.now();
       const timeoutMins = getAutoLockTimeout();
@@ -8808,22 +8634,56 @@ function initSecurityAutoLock() {
   });
 }
 
-function checkStartupLock() {
-  if (!isMasterPinSet()) {
-    updateSecuritySettingsUI();
+async function initStartupVaultGate() {
+  cleanupLegacyPinStorage();
+
+  if (window.location.protocol === 'file:') {
+    isVaultPasswordConfigured = false;
+    unlockApp('local-file-mode', { quiet: true });
     return;
   }
-  const isUnlocked = sessionStorage.getItem('rupay_sec_unlocked') === 'true';
-  const timeoutMins = getAutoLockTimeout();
-  const lastActive = parseInt(sessionStorage.getItem(SECURITY_STORAGE_KEYS.LAST_ACTIVE) || '0', 10);
-  
-  if (isUnlocked && timeoutMins > 0 && lastActive > 0 && (Date.now() - lastActive < timeoutMins * 60 * 1000)) {
-    isAppLocked = false;
-    updateSecuritySettingsUI();
-  } else {
-    lockApp('startup');
-    updateSecuritySettingsUI();
+
+  const sub = document.getElementById('lock-screen-subtitle');
+  const existingSessionToken = getActiveVaultToken();
+  const isWithinTimeout = (() => {
+    const isUnlocked = sessionStorage.getItem('rupay_sec_unlocked') === 'true';
+    const timeoutMins = getAutoLockTimeout();
+    const lastActive = parseInt(sessionStorage.getItem(SECURITY_STORAGE_KEYS.LAST_ACTIVE) || '0', 10);
+    if (!isUnlocked || !existingSessionToken) return false;
+    if (timeoutMins < 0) return true;
+    if (timeoutMins === 0) return false;
+    return lastActive > 0 && (Date.now() - lastActive < timeoutMins * 60 * 1000);
+  })();
+
+  try {
+    const headers = {};
+    if (existingSessionToken) headers['x-vault-token'] = existingSessionToken;
+    const res = await fetch('/api/db?action=auth-status&t=' + Date.now(), {
+      method: 'GET',
+      headers,
+      cache: 'no-store'
+    });
+    if (res.ok) {
+      const json = await res.json();
+      isVaultPasswordConfigured = json.passwordConfigured !== false;
+      if (isVaultPasswordConfigured && json.authenticated && isWithinTimeout) {
+        unlockApp(existingSessionToken, { quiet: true });
+        return;
+      }
+      if (!isVaultPasswordConfigured) {
+        lockApp('not_configured');
+        return;
+      }
+      lockApp('startup');
+      return;
+    }
+  } catch (err) {
+    console.warn('Auth status check failed:', err);
   }
+
+  isVaultPasswordConfigured = true;
+  if (sub) sub.textContent = 'Enter your site access password to unlock';
+  lockApp('startup');
 }
 
 /* ==============================================================
@@ -15980,15 +15840,17 @@ function updateVercelBlobStatusUI(status, message) {
 }
 
 async function pullFromVercelBlob(options = { silent: false }) {
+  if (isAppLocked || window.location.protocol === 'file:') return false;
   updateVercelBlobStatusUI('syncing', 'Connecting to Vercel Cloud...');
   try {
-    const headers = {};
+    const headers = { ...getVaultAuthHeaders() };
     const token = getVercelBlobToken();
     if (token) headers['Authorization'] = 'Bearer ' + token;
-    if (isMasterPinSet()) {
-      headers['x-pin-hash'] = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_HASH) || '';
-    }
     const res = await fetch('/api/db?t=' + Date.now(), { method: 'GET', headers, cache: 'no-store' });
+    if (res.status === 401) {
+      lockApp('session_expired');
+      return false;
+    }
     if (res.status === 404) {
       updateVercelBlobStatusUI('unlinked', 'Cloud store is empty');
       if (!options.silent) {
@@ -16002,18 +15864,6 @@ async function pullFromVercelBlob(options = { silent: false }) {
     }
 
     const json = await res.json();
-
-    // Check if cloud requires Master PIN
-    if (json.requiresPin) {
-      sessionStorage.setItem('rupay_cloud_pin_salt', json.pinSalt);
-      sessionStorage.setItem('rupay_cloud_pin_len', String(json.pinLen || 4));
-      lockApp('cloud_pin_required');
-      const sub = document.getElementById('lock-screen-subtitle');
-      if (sub) sub.textContent = 'Enter Master PIN to unlock your vault on this device';
-      updateVercelBlobStatusUI('syncing', 'Master PIN required to unlock');
-      return false;
-    }
-
     let cloudData = json.data;
 
     // Check if cloudData is encrypted with passphrase
@@ -16039,13 +15889,6 @@ async function pullFromVercelBlob(options = { silent: false }) {
     DB = merged;
     healUsages({ silent: true, skipSave: true });
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch (_) {}
-
-    // Auto-seal legacy plain if Master PIN is active
-    if (json._legacyPlain && isMasterPinSet()) {
-      setTimeout(() => {
-        pushToVercelBlob({ silent: true });
-      }, 1000);
-    }
 
     const now = new Date();
     const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -16088,6 +15931,7 @@ async function pullFromVercelBlob(options = { silent: false }) {
 }
 
 async function pushToVercelBlob(options = { silent: false }) {
+  if (isAppLocked || window.location.protocol === 'file:') return false;
   updateVercelBlobStatusUI('syncing', 'Uploading to Vercel Cloud...');
   try {
     if (!DB.updatedAt) {
@@ -16101,24 +15945,22 @@ async function pushToVercelBlob(options = { silent: false }) {
 
     const headers = {
       'Content-Type': 'application/json',
-      'x-updated-at': DB.updatedAt
+      'x-updated-at': DB.updatedAt,
+      ...getVaultAuthHeaders()
     };
     const token = getVercelBlobToken();
     if (token) headers['Authorization'] = 'Bearer ' + token;
-
-    if (isMasterPinSet()) {
-      headers['x-pin-hash'] = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_HASH) || '';
-      headers['x-pin-salt'] = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_SALT) || '';
-      headers['x-pin-len'] = localStorage.getItem(SECURITY_STORAGE_KEYS.PIN_LEN) || '4';
-    } else {
-      headers['x-pin-disable'] = 'true';
-    }
 
     const res = await fetch('/api/db', {
       method: 'POST',
       headers,
       body: JSON.stringify(payload)
     });
+
+    if (res.status === 401) {
+      lockApp('session_expired');
+      return false;
+    }
 
     if (!res.ok) {
       const errJson = await res.json().catch(() => ({}));
@@ -18307,10 +18149,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Auto-pull from cloud on app startup if configured
-  if (hasSyncCredentials() && isAutoSyncEnabled()) {
-    pullFromGist({ silent: true });
-  }
+  // GitHub Gist auto-pull now runs cleanly inside bootstrapAppAfterAuth() after unlocking
 
   /* ── Google Sheets Sync UI Wiring ── */
   const gsheetEnabledToggle = document.getElementById('setting-gsheet-enabled');
@@ -19848,10 +19687,26 @@ document.addEventListener('DOMContentLoaded', () => {
   purgeAllCachesAndServiceWorkers();
 
 
-  /* ── Security & Master PIN Wire-up ── */
+  /* ── Security & Site Password Gate Wire-up ── */
   const navLockBtn = document.getElementById('btn-app-lock');
   if (navLockBtn) {
     navLockBtn.addEventListener('click', () => lockApp('user_clicked'));
+  }
+
+  const btnSecLockNow = document.getElementById('btn-sec-lock-now');
+  if (btnSecLockNow) {
+    btnSecLockNow.addEventListener('click', () => lockApp('user_clicked'));
+  }
+
+  const btnSecSignoutDevice = document.getElementById('btn-sec-signout-device');
+  if (btnSecSignoutDevice) {
+    btnSecSignoutDevice.addEventListener('click', () => {
+      localStorage.removeItem(SECURITY_STORAGE_KEYS.BIOMETRICS_ENABLED);
+      localStorage.removeItem('rupay_sec_cred_id');
+      clearVaultSessionTokens({ clearDeviceToken: true });
+      lockApp('signout');
+      showToast('Signed out on this device', 'info');
+    });
   }
 
   const quickBioBtn = document.getElementById('lock-btn-quick-bio');
@@ -19860,79 +19715,41 @@ document.addEventListener('DOMContentLoaded', () => {
       tryBiometricUnlock();
     });
   }
-  const lockKeypad = document.getElementById('lock-keypad');
-  if (lockKeypad) {
-    lockKeypad.addEventListener('click', e => {
-      const btn = e.target.closest('.keypad-btn');
-      if (!btn) return;
-      if (btn.id === 'lock-btn-backspace') {
-        handleLockKeyInput('backspace');
-      } else if (btn.id === 'lock-btn-bio') {
-        tryBiometricUnlock();
-      } else if (btn.dataset.key) {
-        handleLockKeyInput(btn.dataset.key);
+
+  const vaultLoginForm = document.getElementById('vault-login-form');
+  if (vaultLoginForm) {
+    vaultLoginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const pwInput = document.getElementById('vault-password-input');
+      const candidate = pwInput ? pwInput.value : '';
+      if (!candidate) {
+        showVaultLockError('Please enter your password.');
+        return;
       }
+      await loginWithSitePassword(candidate);
     });
   }
 
-  // Physical keyboard support for Lock Screen
-  window.addEventListener('keydown', e => {
-    if (isAppLocked) {
-      if (e.key === 'Backspace') {
-        handleLockKeyInput('backspace');
-      } else if (/^[0-9]$/.test(e.key)) {
-        handleLockKeyInput(e.key);
-      }
-    } else {
-      const modalSetup = document.getElementById('modal-setup-pin');
-      if (modalSetup && modalSetup.classList.contains('open')) {
-        if (e.key === 'Backspace') {
-          handleSetupPinKeyInput('backspace');
-        } else if (/^[0-9]$/.test(e.key)) {
-          handleSetupPinKeyInput(e.key);
-        }
-      }
-    }
-  });
-
-  // Setup PIN Keypad
-  const setupKeypad = document.getElementById('setup-pin-keypad');
-  if (setupKeypad) {
-    setupKeypad.addEventListener('click', e => {
-      const btn = e.target.closest('.keypad-btn');
-      if (!btn) return;
-      if (btn.id === 'setup-btn-backspace') {
-        handleSetupPinKeyInput('backspace');
-      } else if (btn.id === 'setup-btn-clear') {
-        handleSetupPinKeyInput('clear');
-      } else if (btn.dataset.skey) {
-        handleSetupPinKeyInput(btn.dataset.skey);
-      }
+  const btnToggleVaultPw = document.getElementById('btn-toggle-vault-pw');
+  if (btnToggleVaultPw) {
+    btnToggleVaultPw.addEventListener('click', () => {
+      const pwInput = document.getElementById('vault-password-input');
+      if (!pwInput) return;
+      const isPass = pwInput.type === 'password';
+      pwInput.type = isPass ? 'text' : 'password';
+      btnToggleVaultPw.textContent = isPass ? '🙈' : '👁️';
     });
   }
 
-  // Forgot PIN handler
-  const btnForgotPin = document.getElementById('btn-lock-forgot-pin');
-  if (btnForgotPin) {
-    btnForgotPin.addEventListener('click', () => {
-      if (confirm('Forgotten Master PIN?\n\nTo protect voucher data, the PIN cannot be recovered.\nYou can reset the app storage to remove the lock, then restore your cards and vouchers from your JSON backup or GitHub Cloud Sync / Google Sheet.\n\nDo you want to reset the app now?')) {
-        localStorage.clear();
-        sessionStorage.clear();
-        alert('App data reset. The page will now reload.');
-        window.location.reload();
+  const btnForgotPw = document.getElementById('btn-lock-forgot-pw');
+  if (btnForgotPw) {
+    btnForgotPw.addEventListener('click', () => {
+      const helpBox = document.getElementById('vault-reset-help');
+      if (helpBox) {
+        helpBox.style.display = helpBox.style.display === 'none' ? 'block' : 'none';
       }
     });
   }
-
-  // Settings Panel Security Controls
-  const btnSecSetup = document.getElementById('btn-sec-setup-pin');
-  if (btnSecSetup) btnSecSetup.addEventListener('click', () => openPinSetupModal('setup'));
-
-  const btnSecChange = document.getElementById('btn-sec-change-pin');
-  if (btnSecChange) btnSecChange.addEventListener('click', () => openPinSetupModal('change'));
-
-  const btnSecRemove = document.getElementById('btn-sec-remove-pin');
-  if (btnSecRemove) btnSecRemove.addEventListener('click', () => openPinSetupModal('disable'));
 
   const toggleBio = document.getElementById('setting-sec-biometrics');
   if (toggleBio) {
@@ -19942,7 +19759,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!ok) e.target.checked = false;
       } else {
         localStorage.removeItem(SECURITY_STORAGE_KEYS.BIOMETRICS_ENABLED);
-        showToast('Biometrics disabled', 'info');
+        localStorage.removeItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_DEVICE);
+        showToast('Biometrics disabled for this device', 'info');
       }
     });
   }
@@ -19966,7 +19784,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initSecurityAutoLock();
-  checkStartupLock();
 
 
   /* ── Vercel Blob Cloud Sync UI wiring ── */
@@ -20023,35 +19840,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Auto-connect to Vercel Blob on startup
-  if (isVercelAutoSyncEnabled()) {
-    pullFromVercelBlob({ silent: true }).then(success => {
-      if (!success && DB && Array.isArray(DB.cards) && DB.cards.length > 0) {
-        pushToVercelBlob({ silent: true });
-      }
-    });
-  }
-
-  /* ── Bootstrap ── */
-  loadDB();
-  populateCardAccountDatalist();
-  populateBuyerDatalist();
-  renderAll();
-  loadExternalJSONIfAvailable({ silent: true });
-
-  // Auto-refresh cooldown countdowns every 60 seconds when Dashboard is active
-  setInterval(() => {
-    const dashTab = document.getElementById('tab-dashboard');
-    if (dashTab && dashTab.classList.contains('active')) {
-      renderAccountCooldowns();
-      renderCycleExpiryWidget();
-      renderSmartRedemptionAssistant();
-      renderOptimalClaimScheduler();
-      renderDashboardCards();
-      renderUnclaimedBenefits();
-    }
-  }, 60000);
+  /* ── Gate App Startup Behind Password Verification ── */
+  initStartupVaultGate();
 });
+
+function bootstrapAppAfterAuth() {
+  if (!hasBootstrappedApp) {
+    hasBootstrappedApp = true;
+    loadDB();
+    populateCardAccountDatalist();
+    populateBuyerDatalist();
+    renderAll();
+    loadExternalJSONIfAvailable({ silent: true });
+
+    if (typeof hasSyncCredentials === 'function' && hasSyncCredentials() && isAutoSyncEnabled()) {
+      pullFromGist({ silent: true });
+    }
+
+    if (isVercelAutoSyncEnabled() && window.location.protocol !== 'file:') {
+      pullFromVercelBlob({ silent: true }).then(success => {
+        if (!success && !isAppLocked && DB && Array.isArray(DB.cards) && DB.cards.length > 0) {
+          pushToVercelBlob({ silent: true });
+        }
+      });
+    }
+
+    if (!window.__rupayDashIntervalStarted) {
+      window.__rupayDashIntervalStarted = true;
+      setInterval(() => {
+        if (isAppLocked) return;
+        const dashTab = document.getElementById('tab-dashboard');
+        if (dashTab && dashTab.classList.contains('active')) {
+          renderAccountCooldowns();
+          renderCycleExpiryWidget();
+          renderSmartRedemptionAssistant();
+          renderOptimalClaimScheduler();
+          renderDashboardCards();
+          renderUnclaimedBenefits();
+        }
+      }, 60000);
+    }
+  } else if (isVercelAutoSyncEnabled() && window.location.protocol !== 'file:') {
+    pullFromVercelBlob({ silent: true });
+  }
+}
 
 /* ==============================================================
    SECTION 10: CACHE PURGE & SERVICE WORKER REMOVAL
