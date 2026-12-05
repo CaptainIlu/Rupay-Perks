@@ -8179,6 +8179,16 @@ const SECURITY_STORAGE_KEYS = {
 let isAppLocked = true;
 let isVaultPasswordConfigured = true;
 let hasBootstrappedApp = false;
+let bioAuthAbortController = null;
+let isBiometricPromptActive = false;
+
+function abortPendingBiometricPrompt() {
+  if (bioAuthAbortController) {
+    try { bioAuthAbortController.abort(); } catch (_) {}
+    bioAuthAbortController = null;
+  }
+  isBiometricPromptActive = false;
+}
 
 function getActiveVaultToken() {
   return sessionStorage.getItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_SESSION) || '';
@@ -8311,6 +8321,7 @@ function updateVaultLockControls() {
 }
 
 function lockApp(reason) {
+  abortPendingBiometricPrompt();
   isAppLocked = true;
   document.documentElement.classList.add('vault-locked');
   clearVaultSessionTokens({ clearDeviceToken: reason === 'session_expired' || reason === 'signout' });
@@ -8349,16 +8360,17 @@ function lockApp(reason) {
 
   updateVaultLockControls();
 
-  const canPromptBio = isBiometricsEnabled() && !!getDeviceBiometricToken() && isVaultPasswordConfigured;
-  if (canPromptBio && reason !== 'user_clicked' && reason !== 'user_cancelled_bio' && reason !== 'session_expired' && reason !== 'signout') {
-    setTimeout(() => { tryBiometricUnlock(); }, 250);
-  } else if (pwInput && isVaultPasswordConfigured) {
+  // Do NOT auto-launch OS WebAuthn/Touch ID on background timers or page load:
+  // an untouched background WebAuthn prompt times out after 60s and triggers macOS/Chrome's
+  // "Something went wrong — The request timed out" modal. Instead, prompt only on explicit button click.
+  if (pwInput && isVaultPasswordConfigured) {
     const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    if (!isTouch) setTimeout(() => pwInput.focus(), 60);
+    if (!isTouch && document.hasFocus()) setTimeout(() => pwInput.focus(), 60);
   }
 }
 
 function unlockApp(token, options = {}) {
+  abortPendingBiometricPrompt();
   const { fromBiometrics = false, quiet = false } = options;
   if (token) {
     sessionStorage.setItem(SECURITY_STORAGE_KEYS.VAULT_TOKEN_SESSION, token);
@@ -8388,6 +8400,7 @@ function unlockApp(token, options = {}) {
 }
 
 async function loginWithSitePassword(password) {
+  abortPendingBiometricPrompt();
   const btn = document.getElementById('btn-vault-unlock');
   const err = document.getElementById('lock-screen-error');
   if (err) err.style.display = 'none';
@@ -8443,6 +8456,13 @@ async function loginWithSitePassword(password) {
 async function tryBiometricUnlock() {
   const deviceToken = getDeviceBiometricToken();
   if (!isBiometricsEnabled() || !deviceToken || !window.PublicKeyCredential) return false;
+  if (isBiometricPromptActive || document.hidden) return false;
+
+  abortPendingBiometricPrompt();
+  isBiometricPromptActive = true;
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  bioAuthAbortController = controller;
+
   try {
     const challenge = new Uint8Array(32);
     window.crypto.getRandomValues(challenge);
@@ -8464,7 +8484,10 @@ async function tryBiometricUnlock() {
       } catch (_) {}
     }
 
-    const assertion = await navigator.credentials.get({ publicKey: getOptions });
+    const reqOpts = { publicKey: getOptions };
+    if (controller) reqOpts.signal = controller.signal;
+
+    const assertion = await navigator.credentials.get(reqOpts);
     if (!assertion) return false;
 
     // Verify with server that the stored device token is still valid (i.e. SITE_PASSWORD wasn't reset)
@@ -8501,6 +8524,11 @@ async function tryBiometricUnlock() {
   } catch (err) {
     console.log('Biometric unlock cancelled or skipped', err);
     return false;
+  } finally {
+    if (bioAuthAbortController === controller) {
+      bioAuthAbortController = null;
+    }
+    isBiometricPromptActive = false;
   }
 }
 
@@ -8618,6 +8646,7 @@ function initSecurityAutoLock() {
   document.addEventListener('visibilitychange', () => {
     if (window.location.protocol === 'file:') return;
     if (document.hidden) {
+      abortPendingBiometricPrompt();
       hiddenAt = Date.now();
       const timeoutMins = getAutoLockTimeout();
       if (timeoutMins === 0 && !isAppLocked) {
